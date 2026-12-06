@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 00
+Start the two databases: Postgres with fake warehouse stock, and an empty Qdrant
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter zero. Goal: start the two databases that every other chapter uses.
+
+[Slide 2: The goal]
+Postgres holds the warehouse stock and the shopping carts. Qdrant will hold the products for search. It starts empty.
+
+[Slide 3: Inputs]
+You need Docker Desktop running, and uv. No API keys.
+
+[Slide 4: How to run it]
+In the chapter folder, run uv sync, then docker compose up dash d, then the check script.
+
+[Slide 5: Outputs]
+You get Postgres with stock for one thousand products in six warehouses, plus two demo cart rows. And an empty Qdrant.
+
+[Slide 6: Proof it worked]
+If the check prints the warehouses, the two cart rows, and no Qdrant collections, you're done.
+
+[Slide 7: Good to know]
+Next: load one thousand products into Qdrant.

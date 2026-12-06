@@ -1,0 +1,24 @@
+Agentic Bootcamp Coding Gym - Course preview
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Welcome to the Agentic Bootcamp Coding Gym. By the end of this course, you will have built and run an AI shopping assistant, one piece at a time, on your own computer.
+
+[Slide 2: The course goal]
+The goal is simple. You run every piece of the bootcamp code yourself. Each chapter has one goal, and that goal is its title. The videos are short. They tell you the goal, what you need, and what you get. There is no theory. You run the code and you see the result.
+
+[Slide 3: By the end, you will have]
+Here is what you will have by the end. A catalog of one thousand Amazon products that you can search by meaning and by keyword. An assistant that answers questions using only real products. Scores that show if its answers are right. And helpers that read reviews, fill a shopping cart, and reserve stock in a warehouse.
+
+[Slide 4: By the end, you will also have]
+You will also have a coordinator that sends each request to the right helper. The assistant will ask for your OK before it puts anything in the cart. It will run as an API, with a chat web page. And a check on GitHub will block any change that makes it worse.
+
+[Slide 5: How every chapter works]
+Every chapter works the same way. First, the goal. Then the inputs, what you need before you start. Then you copy the commands into your terminal and run them. Last, the outputs, and the proof that it worked. Each chapter also has its slides, and the narration as text.
+
+[Slide 6: Skip any chapter]
+You can skip any chapter. Every chapter comes with its inputs ready-made, and one catch-up command loads them. You never have to run the earlier chapters first.
+
+[Slide 7: What you need]
+What you need: Docker Desktop, uv, and your API keys for OpenAI, LangSmith, and Groq. Start with chapter zero, where you start the two databases.

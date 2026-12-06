@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course preview</title><style>
+:root{--bg:#0f1115;--panel:#161922;--panel2:#1d2130;--line:#2a2f3f;--text:#e6e8ee;--muted:#9aa2b5;--acc:#7c9cff;--ok:#4cc38a;--amber:#e3b341}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 26px 60px}
+.kick{color:var(--acc);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+h1{font-size:26px;line-height:1.25;margin:6px 0 4px}
+.goal{background:#18213a;border:1px solid #2c3a66;border-radius:12px;padding:14px 18px;margin:14px 0 18px}
+.goal b{color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.06em;display:block;margin-bottom:4px}
+.goal .g{font-size:18px;font-weight:600}.goal .t{color:var(--muted);font-size:13px;margin-top:6px}
+video{width:100%;border-radius:12px;background:#000;display:block;margin:4px 0 22px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 8px;font-size:16px}.card.in h3{color:var(--amber)}.card.out h3{color:var(--ok)}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.card li.sub{list-style:none;margin-left:-18px}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:13px ui-monospace,Consolas,monospace}
+a{color:var(--acc)}
+.step{margin:12px 0}.step .lbl{color:#cfd3de;margin-bottom:6px}.step .lbl span{color:var(--acc);font-weight:700;margin-right:6px}
+pre{position:relative;background:#0b0d12;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;overflow:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;color:#e6e6e6}
+pre.out{color:#7bd88f}
+.copy{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+.copy:hover{border-color:var(--acc)}
+.note{color:var(--muted);font-size:13px;margin-top:6px}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}td:first-child{white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfd3de}
+.catch{background:#1b2a22;border:1px solid #2d5240;border-radius:12px;padding:12px 16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="kick">Agentic Bootcamp Coding Gym · Course preview</div>
+<h1>Course preview</h1>
+<div class="goal"><b>Course goal</b><div class="g">Build and run an AI shopping assistant, piece by piece, on your own computer.</div>
+<div class="t">You run every piece of the End-to-End AI Engineering Bootcamp code yourself. One goal per chapter. No theory.</div></div>
+<video src="preview-video.mp4" controls preload="metadata"></video>
+<div class="card out"><h3>By the end, you will have</h3><ul><li>1,000 Amazon products you can search by meaning and by keyword</li><li>An assistant that answers questions using only real products</li><li>Scores that show whether its answers are right</li><li>Helpers that read reviews, fill a shopping cart and reserve warehouse stock</li><li>A coordinator that sends each request to the right helper</li><li>Your OK required before anything goes into the cart</li><li>The assistant running as an API, with a chat web page</li><li>A GitHub check that blocks changes that make it worse</li></ul></div>
+<h2>How every chapter works</h2>
+<div class="two"><div class="card"><h3>1. Goal</h3>The chapter title: what you will have when the code finishes.</div>
+<div class="card"><h3>2. Inputs</h3>What you need before you run it.</div>
+<div class="card"><h3>3. Run it</h3>Copy the commands into your terminal. Each chapter has its own Python setup: <code>uv sync</code>.</div>
+<div class="card"><h3>4. Outputs</h3>What you get, and the exact output that proves it worked.</div></div>
+<h2>Skip any chapter</h2><div class="catch">Every chapter comes with its inputs ready-made. One catch-up command loads them, so you never have to run the earlier chapters first.</div>
+<h2>What you need</h2><div class="card"><ul><li>Docker Desktop</li><li><code>uv</code> (it sets up Python for each chapter)</li><li>API keys in a <code>.env</code> file in the course folder: OpenAI, LangSmith, and Groq as a backup model. Copy <code>.env.example</code> to start.</li></ul></div>
+<h2>Resources</h2><table>
+<tr><td><a href="slides.pdf" target="_blank">slides.pdf</a></td><td>The slides from the video</td></tr>
+<tr><td><a href="transcript.html" target="_blank">Raw text</a></td><td>The video's narration, slide by slide (<a href="transcript.txt" download>.txt</a>)</td></tr></table>
+</div><script>
+document.querySelectorAll('pre[data-copy]').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=()=>{navigator.clipboard.writeText(p.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})};p.appendChild(b)});
+const v=document.querySelector('video');if(v)v.addEventListener('ended',()=>{try{parent.postMessage('lessonEnded','*')}catch(e){}});
+</script></body></html>

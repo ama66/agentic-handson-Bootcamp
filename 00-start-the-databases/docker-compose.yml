@@ -1,0 +1,35 @@
+# Starts the two databases the course uses.
+#   Postgres  -> localhost:5433  (databases: langgraph_db for saved conversations, tools_database for stock + carts)
+#   Qdrant    -> localhost:6333  (vector database, empty until lessons 01 and 02)
+# Postgres part copied from scripts/fake_db/docker-compose.yml. Qdrant service added for the course.
+# The project is named "course", so lessons 14 and 15 can join its network (course_default)
+# and reach the databases by the names "postgres" and "qdrant".
+name: course
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: langgraph_user
+      POSTGRES_PASSWORD: langgraph_password
+      POSTGRES_DB: langgraph_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./00_create_databases.sql:/docker-entrypoint-initdb.d/00_create_databases.sql
+      - ./load_tools_db.sh:/docker-entrypoint-initdb.d/01_load_tools_db.sh
+      - ./01_inventory.sql:/seed/01_inventory.sql
+      - ./02_shopping_cart.sql:/seed/02_shopping_cart.sql
+      - ./sql/shopping_cart_table.sql:/seed/shopping_cart_table.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  postgres_data:
+  qdrant_data:
