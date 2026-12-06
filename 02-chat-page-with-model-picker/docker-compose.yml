@@ -1,0 +1,14 @@
+# Runs the chat page in Docker at http://localhost:8501
+# Copied from the bootcamp (02-streamlit-chatbot). Only change: the keys come from the course .env, one folder up.
+services:
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 8501:8501
+    env_file:
+      - ../.env
+    restart: unless-stopped
+    volumes:
+      - ./src:/app/src

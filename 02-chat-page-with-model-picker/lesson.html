@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 02: Chat with OpenAI, Google or Groq in a web page you run with Docker</title><style>
+:root{--bg:#0f1115;--panel:#161922;--panel2:#1d2130;--line:#2a2f3f;--text:#e6e8ee;--muted:#9aa2b5;--acc:#7c9cff;--ok:#4cc38a;--amber:#e3b341}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 26px 60px}
+.kick{color:var(--acc);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+h1{font-size:26px;line-height:1.25;margin:6px 0 4px}
+.goal{background:#18213a;border:1px solid #2c3a66;border-radius:12px;padding:14px 18px;margin:14px 0 18px}
+.goal b{color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.06em;display:block;margin-bottom:4px}
+.goal .g{font-size:18px;font-weight:600}.goal .t{color:var(--muted);font-size:13px;margin-top:6px}
+video{width:100%;border-radius:12px;background:#000;display:block;margin:4px 0 22px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 8px;font-size:16px}.card.in h3{color:var(--amber)}.card.out h3{color:var(--ok)}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.card li.sub{list-style:none;margin-left:-18px}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:13px ui-monospace,Consolas,monospace}
+a{color:var(--acc)}
+.step{margin:12px 0}.step .lbl{color:#cfd3de;margin-bottom:6px}.step .lbl span{color:var(--acc);font-weight:700;margin-right:6px}
+pre{position:relative;background:#0b0d12;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;overflow:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;color:#e6e6e6}
+pre.out{color:#7bd88f}
+.copy{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+.copy:hover{border-color:var(--acc)}
+.note{color:var(--muted);font-size:13px;margin-top:6px}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}td:first-child{white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfd3de}
+.catch{background:#1b2a22;border:1px solid #2d5240;border-radius:12px;padding:12px 16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+body.split{display:flex;height:100vh;overflow:hidden}
+body.split .left{flex:1;overflow:auto;min-width:0}
+.term{width:44%;min-width:340px;border-left:1px solid var(--line);background:#0b0d12;display:flex;flex-direction:column}
+.term .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.term .bar b{color:var(--text)}.term .bar .sp{flex:1}
+.term .bar button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+#xt{flex:1;padding:6px 4px 4px 8px;min-height:0}
+.term .off{padding:22px;color:#cfd3de;line-height:1.6}.term .off ol{padding-left:20px}.term .off a.big{display:inline-block;margin-top:10px;background:#263052;border:1px solid var(--acc);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+body.noterm .term{display:none}
+.showterm{position:fixed;right:12px;top:10px;display:none;background:#263052;border:1px solid var(--acc);color:#fff;border-radius:8px;padding:6px 12px;font:13px system-ui;cursor:pointer;z-index:5}
+body.noterm .showterm{display:block}
+.run{position:absolute;top:8px;right:70px;background:#1d3a2c;color:#fff;border:1px solid var(--ok);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;display:none}
+body.live .run{display:block}
+.ovb{background:#263052;border:1px solid var(--acc);color:#fff;border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;white-space:nowrap}
+.ovm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20}
+.ovm.on{display:flex}.ovbox{width:min(1100px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ovh{display:flex;align-items:center;padding:8px 12px;gap:10px}.ovh b{flex:1;font:14px ui-monospace,Consolas,monospace}
+.ovh button{background:#0F7B6C;color:#fff;border:0;border-radius:50%;width:32px;height:32px;padding:0;font:700 16px/32px system-ui;cursor:pointer}
+.ovh button:hover{background:#13957f}
+.ovh{padding:10px 14px}
+#ovv{width:100%;display:block;background:#000;max-height:calc(92vh - 70px);object-fit:contain}
+.ovbox{max-height:92vh;display:flex;flex-direction:column}
+.step .lbl span{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:12px;margin-right:8px;cursor:pointer}
+.step.done .lbl span{background:var(--ok);border-color:var(--ok);color:#0b0d12}
+.step.done .lbl{color:var(--muted)}
+.step.done pre{border-color:#2d5240}
+.reset{color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;margin-left:10px;font-weight:400;text-transform:none;letter-spacing:0}
+</style></head><body class="split" data-chapter="02-chat-page-with-model-picker">
+<button class="showterm">⌨ Show terminal</button><div class="left"><div class="wrap">
+<div class="kick">Agentic Bootcamp Coding Gym · Chapter 02</div>
+<h1>Chapter 02</h1>
+<div class="goal"><b>Goal</b><div class="g">Chat with OpenAI, Google or Groq in a web page you run with Docker</div><div class="t">What it tests: A Streamlit chat page that calls the providers, packaged and run with Docker.</div></div>
+<video src="lesson-video.mp4" controls preload="metadata"></video>
+<div class="two">
+ <div class="card in"><h3>Inputs: what you need first</h3><ul><li>Docker Desktop, running</li><li>All three keys in the course <code>.env</code>: <code>OPENAI_API_KEY</code>, <code>GOOGLE_API_KEY</code>, <code>GROQ_API_KEY</code>. The page won't start if one is missing.</li><li>No databases and no earlier chapters needed</li></ul></div>
+ <div class="card out"><h3>Outputs: what you get</h3><ul><li><b>A chat web page</b> at <a href='http://localhost:8501' target='_blank'>http://localhost:8501</a>, running in Docker</li><li class="sub">&nbsp;&nbsp;• sidebar: pick the provider (OpenAI, Groq, Google), then the model</li><li class="sub">&nbsp;&nbsp;• type a question and get an answer; the chat keeps its history</li></ul></div>
+</div>
+<h2>Skipped earlier chapters?</h2><div class="catch">Nothing to catch up on. This chapter does not use anything from earlier chapters.</div>
+<h2>Run it <span class="reset" id="resetsteps">Reset steps</span></h2><div class="step"><div class="lbl"><span>1</span>Go to the chapter folder (the terminal on the right already starts there; in your own terminal, start from the course folder)</div><pre class="" data-copy="cd 02-chat-page-with-model-picker">cd 02-chat-page-with-model-picker</pre></div><div class="step"><div class="lbl"><span>2</span>Build and start the page (the first build takes a few minutes)</div><pre class="" data-run="1" data-copy="docker compose up --build -d">docker compose up --build -d</pre></div><div class="step"><div class="lbl"><span>3</span>Open the page in your browser</div><pre class="" data-run="1" data-copy="start http://localhost:8501">start http://localhost:8501</pre></div>
+<h2>Proof it worked</h2><img src="proof.png" style="width:100%;border-radius:10px;border:1px solid var(--line)"><div class="note">Pick a provider and a model, type a question, and you get an answer. Try all three providers.</div>
+<h2>Good to know</h2><div class="step"><div class="lbl">Stop the page when you are done</div><pre class="" data-run="1" data-copy="docker compose down">docker compose down</pre><div class="note">Chapter 03 uses the same port, 8501.</div></div><div class="step"><div class="lbl">Or run it without Docker</div><pre class="" data-run="1" data-copy="uv sync
+uv run streamlit run src/app.py">uv sync
+uv run streamlit run src/app.py</pre><div class="note">Same page, run straight from Python.</div></div>
+<h2>Files in this chapter</h2><div class="note" style="margin:-4px 0 8px">Each name opens the file on GitHub. ▶ Overview plays a short walkthrough of that file.</div><table><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/src/app.py" target="_blank">src/app.py</a></td><td><button class="ovb" data-v="overviews/src__app.py.mp4" data-t="src/app.py">▶ Overview</button></td><td>The chat page: the sidebar, the chat, and <code>run_llm</code> that calls the provider</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/src/core/config.py" target="_blank">src/core/config.py</a></td><td><button class="ovb" data-v="overviews/src__core__config.py.mp4" data-t="src/core/config.py">▶ Overview</button></td><td>Loads the three API keys</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/Dockerfile" target="_blank">Dockerfile</a></td><td><button class="ovb" data-v="overviews/Dockerfile.mp4" data-t="Dockerfile">▶ Overview</button></td><td>How the page's Docker image is built</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/docker-compose.yml" target="_blank">docker-compose.yml</a></td><td><button class="ovb" data-v="overviews/docker-compose.yml.mp4" data-t="docker-compose.yml">▶ Overview</button></td><td>Starts the page on port 8501 with your keys</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/pyproject.toml" target="_blank">pyproject.toml</a></td><td><button class="ovb" data-v="overviews/pyproject.toml.mp4" data-t="pyproject.toml">▶ Overview</button></td><td>This chapter's Python packages</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/uv.lock" target="_blank">uv.lock</a></td><td></td><td>The exact package versions</td></tr></table>
+<h2>Resources</h2><table>
+<tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/tree/main/02-chat-page-with-model-picker" target="_blank">Code on GitHub ↗</a></td><td>Every file in this chapter</td></tr>
+<tr><td><a href="slides.pdf" target="_blank">slides.pdf</a></td><td>The slides from the video</td></tr>
+<tr><td><a href="transcript.html" target="_blank">Raw text</a></td><td>The video's narration, slide by slide (<a href="transcript.txt" download>.txt</a>)</td></tr>
+<tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/02-chat-page-with-model-picker/README.md" target="_blank">README.md ↗</a></td><td>The full chapter notes, on GitHub</td></tr></table>
+<div class="note" style="margin-top:20px">Chapter code: <a href="https://github.com/ama66/agentic-handson-Bootcamp/tree/main/02-chat-page-with-model-picker" target="_blank">https://github.com/ama66/agentic-handson-Bootcamp/tree/main/02-chat-page-with-model-picker</a></div>
+</div></div>
+<div class="term"><div class="bar">⌨ <b>Terminal</b> · 02-chat-page-with-model-picker · <span id="tstate">not connected</span><span class="sp"></span><button id="hideterm">Hide</button></div><div id="xt"></div></div>
+<div id="ovm" class="ovm"><div class="ovbox"><div class="ovh"><b id="ovt"></b><button id="ovx" title="Close (Esc)">✕</button></div><video id="ovv" controls></video></div></div>
+<template id="offmsg"><div class="off"><b>Get a terminal right here</b><ol>
+<li>In the course folder, double-click <code>Start Terminal.bat</code> (first time: it takes a minute to set up).</li>
+<li>Your browser opens the course with a live terminal. Or click below once it is running.</li></ol>
+<a class="big" href="http://127.0.0.1:8765/02-chat-page-with-model-picker/lesson.html">Open this chapter with the terminal →</a>
+<p class="note">The terminal opens in this chapter's folder. Each command on the left gets a ▶ Run button that types it in for you.</p></div></template>
+<script>
+document.querySelectorAll('pre[data-copy]').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=()=>{navigator.clipboard.writeText(p.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})};p.appendChild(b)});
+const v=document.querySelector('video');if(v)v.addEventListener('ended',()=>{try{parent.postMessage('lessonEnded','*')}catch(e){}});
+
+document.querySelectorAll('.ovb').forEach(b=>b.onclick=()=>{const v=document.getElementById('ovv');v.src=b.dataset.v;document.getElementById('ovt').textContent=b.dataset.t+' · overview';document.getElementById('ovm').classList.add('on');v.play().catch(()=>{})});
+const closeOv=()=>{const v=document.getElementById('ovv');v.pause();v.removeAttribute('src');v.load();document.getElementById('ovm').classList.remove('on')};
+document.getElementById('ovx').onclick=closeOv; document.getElementById('ovm').onclick=e=>{if(e.target.id==='ovm')closeOv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+
+const LIVE = location.protocol==='http:' && location.host==='127.0.0.1:8765';
+const CH = document.body.dataset.chapter;
+let term=null, sock=null, fit=null;
+function send(d){ if(sock&&sock.readyState===1) sock.send(JSON.stringify({t:'in',d})); }
+const SKEY='abcgym:steps:'+CH, steps=[...document.querySelectorAll('.step')];
+const loadSteps=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return []}};
+function markStep(i,on){ const st=steps[i]; if(!st) return; st.classList.toggle('done',on);
+  const n=st.querySelector('.lbl span'); if(n){ if(!n.dataset.n) n.dataset.n=n.textContent; n.textContent=on?'✓':n.dataset.n; }
+  const d=new Set(loadSteps()); on?d.add(i):d.delete(i); try{localStorage.setItem(SKEY,JSON.stringify([...d]))}catch(e){} }
+loadSteps().forEach(i=>markStep(i,true));
+steps.forEach((st,i)=>{const n=st.querySelector('.lbl span'); if(n){n.title='Click to tick or untick this step'; n.onclick=()=>markStep(i,!st.classList.contains('done'));}});
+document.getElementById('resetsteps').onclick=()=>steps.forEach((_,i)=>markStep(i,false));
+document.querySelectorAll('pre[data-run]').forEach(p=>{const b=document.createElement('button');b.className='run';b.textContent='▶ Run';
+  b.onclick=()=>{ send(p.dataset.copy.split('\n').join('\r')+'\r'); const i=steps.indexOf(p.closest('.step')); if(i>=0) markStep(i,true); if(term) term.focus(); }; p.appendChild(b)});
+document.getElementById('hideterm').onclick=()=>{document.body.classList.add('noterm');setTimeout(()=>fit&&fit.fit(),50)};
+document.querySelector('.showterm').onclick=()=>{document.body.classList.remove('noterm');setTimeout(()=>fit&&fit.fit(),50)};
+function loadCss(h){const l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}
+function loadJs(s){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+async function start(){
+  if(!LIVE){ document.getElementById('xt').innerHTML=document.getElementById('offmsg').innerHTML; return; }
+  loadCss('/terminal_server/static/xterm.css');
+  await loadJs('/terminal_server/static/xterm.js');
+  await loadJs('/terminal_server/static/addon-fit.js');
+  term=new Terminal({fontFamily:'Consolas,ui-monospace,monospace',fontSize:14,cursorBlink:true,theme:{background:'#0b0d12'}});
+  fit=new FitAddon.FitAddon(); term.loadAddon(fit); term.open(document.getElementById('xt')); fit.fit();
+  sock=new WebSocket('ws://127.0.0.1:8765/terminal?chapter='+encodeURIComponent(CH)+'&rows='+term.rows+'&cols='+term.cols);
+  sock.onopen=()=>{document.body.classList.add('live');markStep(0,true);document.getElementById('tstate').textContent='connected';term.focus()};
+  sock.onmessage=e=>term.write(e.data);
+  sock.onclose=()=>{document.body.classList.remove('live');document.getElementById('tstate').textContent='closed - reload the page for a new terminal';};
+  term.onData(send);
+  const rs=()=>{fit.fit(); if(sock.readyState===1) sock.send(JSON.stringify({t:'size',rows:term.rows,cols:term.cols}))};
+  window.addEventListener('resize',rs); new ResizeObserver(rs).observe(document.getElementById('xt'));
+}
+start().catch(()=>{document.getElementById('xt').innerHTML='<div class="off">Could not load the terminal. Make sure Start Terminal.bat is still running, then reload.</div>'});
+</script></body></html>

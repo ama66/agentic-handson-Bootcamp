@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 02
+Chat with OpenAI, Google or Groq in a web page you run with Docker
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter two. Goal: chat with OpenAI, Google or Groq in a web page that you run with Docker.
+
+[Slide 2: Inputs]
+You need Docker Desktop running, and all three API keys in the course dot env file. The page won't start without all three.
+
+[Slide 3: Outputs]
+You get a chat web page on localhost port eighty-five oh one. In the sidebar you pick the provider and the model. You type a question and get an answer.
+
+[Slide 4: How the code works]
+Here is how it works. Docker builds an image with Python and the packages, then starts the page on port eighty-five oh one. You pick a provider and a model, and type a question. The run L L M function sends the whole chat to the provider you picked, and the answer appears on the page.
+
+[Slide 5: How to run it]
+In the chapter folder, run docker compose up dash dash build dash d. Then open localhost eighty-five oh one in your browser.
+
+[Slide 6: Proof it worked]
+You're done when you see this page, and a question you type gets an answer. Try each provider.
+
+[Slide 7: Next]
+When you're done, run docker compose down to stop the page. That's chapter two.

@@ -1,8 +1,8 @@
 # Starts the two databases the course uses.
 #   Postgres  -> localhost:5433  (databases: langgraph_db for saved conversations, tools_database for stock + carts)
-#   Qdrant    -> localhost:6333  (vector database, empty until lessons 01 and 02)
+#   Qdrant    -> localhost:6333  (vector database, empty until the next chapters fill it)
 # Postgres part copied from scripts/fake_db/docker-compose.yml. Qdrant service added for the course.
-# The project is named "course", so lessons 14 and 15 can join its network (course_default)
+# The project is named "course", so later chapters can join its network (course_default)
 # and reach the databases by the names "postgres" and "qdrant".
 name: course
 

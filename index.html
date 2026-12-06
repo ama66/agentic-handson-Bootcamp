@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Bootcamp Coding Gym — Course Viewer</title>
+<style>
+:root{--bg:#0f1115;--panel:#161922;--panel2:#1d2130;--line:#2a2f3f;--text:#e6e8ee;--muted:#9aa2b5;--acc:#7c9cff;--ok:#4cc38a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#12151d}
+header a.back{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
+header a.back:hover{border-color:var(--acc)}
+header h1{font-size:16px;margin:0;font-weight:650}header .by{color:var(--acc);font-size:12px}
+.sp{flex:1}.prog{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.bar{width:180px;height:6px;background:var(--panel2);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+#q{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;width:220px;font:inherit}
+.wrap{flex:1;display:flex;min-height:0}
+aside{width:340px;flex:none;overflow:auto;border-right:1px solid var(--line);background:#12151d}
+details.mod{border-bottom:1px solid var(--line)}
+details.mod summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;gap:8px;align-items:flex-start;font-weight:600}
+details.mod summary::-webkit-details-marker{display:none}
+details.mod summary .n{color:var(--acc);min-width:22px}details.mod summary .tt{margin-left:auto}details.mod summary .c{margin-left:8px;color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+details.mod[open] summary{background:#171b26}
+.les{display:flex;gap:10px;align-items:flex-start;padding:7px 14px 7px 22px;cursor:pointer;color:#cfd3de}
+.les:hover{background:#1a1f2d}.les.cur{background:#263052;color:#fff}
+.les .ic{width:18px;flex:none;text-align:center}.les.done .ic{color:var(--ok)}
+.les .dur{margin-left:auto;flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.mod .tt{color:var(--muted);font-weight:400;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ttot{margin-left:6px}
+.soon{padding:6px 14px 12px 22px;color:var(--muted);font-size:12px;font-style:italic}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.ctl{display:flex;gap:8px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.ctl b{font-size:15px;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer}
+.ctl button:hover{border-color:var(--acc)}.ctl button.on{background:#1d3a2c;border-color:var(--ok)}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.hello{padding:40px;max-width:820px;color:#c3c8d4}.hello h2{color:#fff}
+</style></head><body>
+<header><div><h1 id="ct"></h1><div class="by" id="cb"></div></div><span class="sp"></span><a class="back" href="https://github.com/ama66/agentic-handson-Bootcamp" target="_blank" title="The course code on GitHub">📦 Code on GitHub</a>
+<input id="q" placeholder="Search lessons…"><div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt"></span><span id="ttot"></span></div></header>
+<div class="wrap"><aside id="side"></aside><main>
+<div class="ctl"><b id="lt">Choose a lesson</b><button id="prev">◀ Prev</button><button id="next">Next ▶</button><button id="mark">✓ Mark complete</button></div>
+<iframe id="frame" allow="fullscreen *; autoplay *" allowfullscreen></iframe></main></div>
+<script>
+const DATA = {"title": "Agentic Bootcamp Coding Gym", "by": "Hands-on, one goal per chapter · built on the End-to-End AI Engineering Bootcamp", "base": "", "modules": [{"ch": "▶", "name": "Course preview", "items": [{"id": "preview/preview.html", "t": "Course preview: the goal and what you will have by the end", "kind": "preview", "d": 101}, {"id": "preview/slides.pdf", "t": "Preview slides (PDF)", "kind": "slides"}, {"id": "preview/transcript.html", "t": "Preview raw text", "kind": "text"}]}, {"ch": 0, "name": "Start the two databases: Postgres with fake warehouse stock, and an empty Qdrant", "items": [{"id": "00-start-the-databases/lesson.html", "t": "00. Start the two databases: Postgres with fake warehouse stock, and an empty Qdrant", "kind": "video", "d": 61}, {"id": "00-start-the-databases/code.html", "t": "Chapter 00 code", "kind": "video", "d": 124}, {"id": "00-start-the-databases/slides.pdf", "t": "Chapter 00 slides (PDF)", "kind": "slides"}, {"id": "00-start-the-databases/transcript.html", "t": "Chapter 00 raw text", "kind": "text"}]}, {"ch": 1, "name": "Get an answer from three AI providers (OpenAI, Google, Groq) with one script", "items": [{"id": "01-call-three-ai-providers/lesson.html", "t": "01. Get an answer from three AI providers (OpenAI, Google, Groq) with one script", "kind": "video", "d": 61}, {"id": "01-call-three-ai-providers/code.html", "t": "Chapter 01 code", "kind": "video", "d": 75}, {"id": "01-call-three-ai-providers/slides.pdf", "t": "Chapter 01 slides (PDF)", "kind": "slides"}, {"id": "01-call-three-ai-providers/transcript.html", "t": "Chapter 01 raw text", "kind": "text"}]}, {"ch": 2, "name": "Chat with OpenAI, Google or Groq in a web page you run with Docker", "items": [{"id": "02-chat-page-with-model-picker/lesson.html", "t": "02. Chat with OpenAI, Google or Groq in a web page you run with Docker", "kind": "video", "d": 63}, {"id": "02-chat-page-with-model-picker/code.html", "t": "Chapter 02 code", "kind": "video", "d": 87}, {"id": "02-chat-page-with-model-picker/slides.pdf", "t": "Chapter 02 slides (PDF)", "kind": "slides"}, {"id": "02-chat-page-with-model-picker/transcript.html", "t": "Chapter 02 raw text", "kind": "text"}]}, {"ch": 3, "name": "Run the chat page and an API as two Docker services, and call the API yourself", "items": [{"id": "03-chat-page-and-api-as-two-services/lesson.html", "t": "03. Run the chat page and an API as two Docker services, and call the API yourself", "kind": "video", "d": 71}, {"id": "03-chat-page-and-api-as-two-services/code.html", "t": "Chapter 03 code", "kind": "video", "d": 93}, {"id": "03-chat-page-and-api-as-two-services/slides.pdf", "t": "Chapter 03 slides (PDF)", "kind": "slides"}, {"id": "03-chat-page-and-api-as-two-services/transcript.html", "t": "Chapter 03 raw text", "kind": "text"}]}, {"ch": "…", "name": "More chapters covering the whole bootcamp", "items": []}]};
+const KEY='abcgym';
+const LS=(()=>{try{return localStorage}catch(e){return null}})();
+const store={get:(k,d)=>{try{const v=LS.getItem(KEY+':'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{LS.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id), enc=p=>p.split('/').map(encodeURIComponent).join('/');
+const url=p=>(DATA.base?enc(DATA.base)+'/':'')+enc(p);
+const flat=[]; DATA.modules.forEach((m,mi)=>m.items.forEach(L=>flat.push({mi,L})));
+const fmtS=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const fmtL=s=>{s=Math.round(s/60);const h=Math.floor(s/60),m=s%60;return h?h+'h '+m+'m':m+'m'};
+try{ flat.forEach(f=>{ if(f.L.kind==='video'&&f.L.d&&LS) LS.setItem(KEY+':dur:'+f.L.id, String(f.L.d)); }); }catch(e){}
+let done=new Set(store.get('done',[])), cur=-1;
+$('ct').textContent=DATA.title; $('cb').textContent=DATA.by;
+function side(){ const q=$('q').value.trim().toLowerCase(), s=$('side'); s.innerHTML='';
+  DATA.modules.forEach((m,mi)=>{ const d=document.createElement('details'); d.className='mod';
+    const its=m.items.filter(L=>!q||L.t.toLowerCase().includes(q)||m.name.toLowerCase().includes(q)); if(q&&!its.length) return;
+    const nd=m.items.filter(L=>done.has(L.id)).length;
+    d.innerHTML='<summary><span class="n">'+m.ch+'</span><span></span><span class="tt">'+(m.items.length?fmtL(m.items.reduce((a,L)=>a+(L.d||0),0)):'')+'</span><span class="c">'+(m.items.length?nd+'/'+m.items.length:'soon')+'</span></summary>';
+    d.querySelector('summary span:nth-child(2)').textContent=m.name;
+    if(!m.items.length){ const p=document.createElement('div'); p.className='soon'; p.textContent='Being prepared — coming soon.'; d.appendChild(p); }
+    its.forEach(L=>{ const i=flat.findIndex(f=>f.L===L); const r=document.createElement('div'); r.className='les'+(i===cur?' cur':'')+(done.has(L.id)?' done':'');
+      r.innerHTML='<span class="ic"></span><span></span><span class="dur"></span>'; r.children[0].textContent=done.has(L.id)?'✓':(L.kind==='guide'?'🧪':L.kind==='preview'?'🎞️':L.kind==='slides'?'📑':L.kind==='text'?'📄':'🎬'); r.children[1].textContent=L.t; r.children[2].textContent=L.d?fmtS(L.d):''; r.title=L.kind==='guide'?'Lab: listening time for the narrated walkthrough at 1× speed':'Narration time at 1× speed';
+      r.onclick=()=>go(i); d.appendChild(r); });
+    if(q || (cur>=0&&flat[cur].mi===mi)) d.open=true; s.appendChild(d); });
+  const tot=flat.length, n=flat.filter(f=>done.has(f.L.id)).length; $('pb').style.width=(tot?100*n/tot:0)+'%'; $('pt').textContent=n+' of '+tot+' lessons complete'; const tv=flat.reduce((a,f)=>a+(f.L.kind==='video'?f.L.d||0:0),0), tg=flat.reduce((a,f)=>a+(f.L.kind==='guide'?f.L.d||0:0),0); const left=flat.reduce((a,f)=>a+(f.L.kind==='video'&&!done.has(f.L.id)?f.L.d||0:0),0); $('ttot').textContent='· '+fmtL(tv)+' of video'+(n?' · '+fmtL(left)+' left':''); $('ttot').title='Plus '+fmtL(tg)+' of narrated lab walkthroughs: '+fmtL(tv+tg)+' in total'; }
+function go(i){ if(i<0||i>=flat.length) return; cur=i; const L=flat[i].L; $('frame').src=url(L.id); $('lt').textContent=L.t+(L.d?'  ·  '+fmtS(L.d):'');
+  $('mark').classList.toggle('on',done.has(L.id)); $('mark').textContent=done.has(L.id)?'✓ Completed':'✓ Mark complete';
+  store.set('last',L.id); history.replaceState(null,'','#'+encodeURIComponent(L.id)); side(); }
+$('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1);
+$('mark').onclick=()=>{ if(cur<0) return; const id=flat[cur].L.id; done.has(id)?done.delete(id):done.add(id); store.set('done',[...done]); go(cur); };
+$('q').oninput=side;
+window.addEventListener('message',e=>{ if(e.data!=='lessonEnded'||cur<0||e.source!==$('frame').contentWindow) return; const id=flat[cur].L.id; if(!done.has(id)){ done.add(id); store.set('done',[...done]); } $('mark').classList.add('on'); $('mark').textContent='✓ Completed'; side(); });
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='n') go(cur+1); if(e.key==='p') go(cur-1); if(e.key==='m') $('mark').click(); });
+const want=decodeURIComponent(location.hash.slice(1))||store.get('last',null); const st=flat.findIndex(f=>f.L.id===want);
+if(st>=0) go(st); else if(flat.length) go(0); else side();
+</script></body></html>

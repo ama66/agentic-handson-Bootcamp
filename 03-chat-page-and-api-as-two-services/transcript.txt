@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 03
+Run the chat page and an API as two Docker services, and call the API yourself
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter three. Goal: run the chat page and an A P I as two separate Docker services, and call the A P I yourself.
+
+[Slide 2: Inputs]
+You need Docker running and your three keys in the dot env file. Port eighty-five oh one must be free, so stop chapter two first.
+
+[Slide 3: Outputs]
+You get two services. The A P I on port eight thousand, and the chat page on eighty-five oh one, which now asks the A P I instead of the provider. You can also call the A P I yourself, and try it in its docs page.
+
+[Slide 4: How the code works]
+Here is how it works. You type a question on the page. The page sends the chat to the A P I's slash chat endpoint. The A P I runs the same run L L M function as before, asks the provider, and sends the answer back to the page.
+
+[Slide 5: How to run it]
+In the chapter folder, run docker compose up dash dash build dash d. Then ask the A P I directly with the Invoke Rest Method command on the chapter page, and open the chat page.
+
+[Slide 6: Proof it worked]
+You're done when the A P I replies with a message, and the chat page answers your questions. The words will be different each time.
+
+[Slide 7: Next]
+Run docker compose down to stop both services. That's chapter three.

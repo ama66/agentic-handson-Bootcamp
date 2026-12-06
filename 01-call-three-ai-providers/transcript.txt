@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 01
+Get an answer from three AI providers (OpenAI, Google, Groq) with one script
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter one. Goal: get an answer from three AI providers, OpenAI, Google and Groq, with one script.
+
+[Slide 2: Inputs]
+You need an API key for OpenAI, Google and Groq, in the course dot env file. No databases needed.
+
+[Slide 3: Outputs]
+You get three short answers, one from each provider: ten, fifteen and twenty random words. OpenAI also shows how many tokens it used.
+
+[Slide 4: How the code works]
+Here is how it works. The script loads your keys from the dot env file. Then it asks OpenAI, Google and Groq the same kind of question, and prints each answer. If a key is missing, it skips that provider and tells you.
+
+[Slide 5: How to run it]
+In the chapter folder, run uv sync, then the script. If you like notebooks, open llm apis dot ipynb and run the cells.
+
+[Slide 6: Proof it worked]
+You're done when you see an answer under each of the three providers. The words are random, so yours will be different.
+
+[Slide 7: Next]
+If a provider says skipped, add its key to the dot env file and run it again. That's chapter one.

@@ -26,51 +26,128 @@ pre.out{color:#7bd88f}
 table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}td:first-child{white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfd3de}
 .catch{background:#1b2a22;border:1px solid #2d5240;border-radius:12px;padding:12px 16px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
+body.split{display:flex;height:100vh;overflow:hidden}
+body.split .left{flex:1;overflow:auto;min-width:0}
+.term{width:44%;min-width:340px;border-left:1px solid var(--line);background:#0b0d12;display:flex;flex-direction:column}
+.term .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.term .bar b{color:var(--text)}.term .bar .sp{flex:1}
+.term .bar button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+#xt{flex:1;padding:6px 4px 4px 8px;min-height:0}
+.term .off{padding:22px;color:#cfd3de;line-height:1.6}.term .off ol{padding-left:20px}.term .off a.big{display:inline-block;margin-top:10px;background:#263052;border:1px solid var(--acc);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+body.noterm .term{display:none}
+.showterm{position:fixed;right:12px;top:10px;display:none;background:#263052;border:1px solid var(--acc);color:#fff;border-radius:8px;padding:6px 12px;font:13px system-ui;cursor:pointer;z-index:5}
+body.noterm .showterm{display:block}
+.run{position:absolute;top:8px;right:70px;background:#1d3a2c;color:#fff;border:1px solid var(--ok);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;display:none}
+body.live .run{display:block}
+.ovb{background:#263052;border:1px solid var(--acc);color:#fff;border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;white-space:nowrap}
+.ovm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20}
+.ovm.on{display:flex}.ovbox{width:min(1100px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ovh{display:flex;align-items:center;padding:8px 12px;gap:10px}.ovh b{flex:1;font:14px ui-monospace,Consolas,monospace}
+.ovh button{background:#0F7B6C;color:#fff;border:0;border-radius:50%;width:32px;height:32px;padding:0;font:700 16px/32px system-ui;cursor:pointer}
+.ovh button:hover{background:#13957f}
+.ovh{padding:10px 14px}
+#ovv{width:100%;display:block;background:#000;max-height:calc(92vh - 70px);object-fit:contain}
+.ovbox{max-height:92vh;display:flex;flex-direction:column}
+.step .lbl span{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:12px;margin-right:8px;cursor:pointer}
+.step.done .lbl span{background:var(--ok);border-color:var(--ok);color:#0b0d12}
+.step.done .lbl{color:var(--muted)}
+.step.done pre{border-color:#2d5240}
+.reset{color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;margin-left:10px;font-weight:400;text-transform:none;letter-spacing:0}
+</style></head><body class="split" data-chapter="00-start-the-databases">
+<button class="showterm">⌨ Show terminal</button><div class="left"><div class="wrap">
 <div class="kick">Agentic Bootcamp Coding Gym · Chapter 00</div>
 <h1>Chapter 00</h1>
 <div class="goal"><b>Goal</b><div class="g">Start the two databases: Postgres with fake warehouse stock, and an empty Qdrant</div><div class="t">What it tests: Data setup. Every later chapter reads from or writes to these two databases.</div></div>
 <video src="lesson-video.mp4" controls preload="metadata"></video>
 <div class="two">
  <div class="card in"><h3>Inputs: what you need first</h3><ul><li>Docker Desktop, running</li><li><code>uv</code> installed (it sets up Python for each chapter)</li><li>Nothing else. The data is already in the chapter folder, and no API keys are needed.</li></ul></div>
- <div class="card out"><h3>Outputs: what you get</h3><ul><li><b>Postgres</b> on <code>localhost:5433</code> (user <code>langgraph_user</code>, password <code>langgraph_password</code>)</li><li class="sub">&nbsp;&nbsp;• <code>tools_database</code> → table <code>warehouses.inventory</code>: stock for 1,000 products in 6 warehouses (4,330 rows)</li><li class="sub">&nbsp;&nbsp;• <code>tools_database</code> → table <code>shopping_carts.shopping_cart_items</code>: 2 demo rows (user <code>123</code>, cart <code>456</code>)</li><li class="sub">&nbsp;&nbsp;• <code>langgraph_db</code>: empty, it saves conversations in a later chapter</li><li><b>Qdrant</b> on <code>localhost:6333</code>, with no collections yet. You can look at it at <a href='http://localhost:6333/dashboard' target='_blank'>localhost:6333/dashboard</a></li></ul></div>
+ <div class="card out"><h3>Outputs: what you get</h3><ul><li><b>Postgres</b> on <code>localhost:5433</code> (user <code>langgraph_user</code>, password <code>langgraph_password</code>)</li><li class="sub">&nbsp;&nbsp;• <code>tools_database</code> → table <code>warehouses.inventory</code>: stock for the course's 1,000 products in 6 warehouses (4,450 rows)</li><li class="sub">&nbsp;&nbsp;• <code>tools_database</code> → table <code>shopping_carts.shopping_cart_items</code>: 2 demo rows with real products (user <code>123</code>, cart <code>456</code>)</li><li class="sub">&nbsp;&nbsp;• <code>langgraph_db</code>: empty, it saves conversations in a later chapter</li><li><b>Qdrant</b> on <code>localhost:6333</code>, with no collections yet. You can look at it at <a href='http://localhost:6333/dashboard' target='_blank'>localhost:6333/dashboard</a></li></ul></div>
 </div>
 <h2>Skipped earlier chapters?</h2><div class="catch">This is the first chapter. There is nothing to catch up on.</div>
-<h2>Run it</h2><div class="step"><div class="lbl"><span>1</span>Open a terminal in the chapter folder</div><pre class="" data-copy="cd &quot;D:\TradingClasses\Agentic\agentic-bootcamp-coding-gym\00-start-the-databases&quot;">cd &quot;D:\TradingClasses\Agentic\agentic-bootcamp-coding-gym\00-start-the-databases&quot;</pre></div><div class="step"><div class="lbl"><span>2</span>Set up this chapter's Python (first time only)</div><pre class="" data-copy="uv sync">uv sync</pre></div><div class="step"><div class="lbl"><span>3</span>Start Postgres and Qdrant</div><pre class="" data-copy="docker compose up -d">docker compose up -d</pre></div><div class="step"><div class="lbl"><span>4</span>Check what is inside</div><pre class="" data-copy="uv run python check_databases.py">uv run python check_databases.py</pre></div>
+<h2>Run it <span class="reset" id="resetsteps">Reset steps</span></h2><div class="step"><div class="lbl"><span>1</span>Go to the chapter folder (the terminal on the right already starts there; in your own terminal, start from the course folder)</div><pre class="" data-copy="cd 00-start-the-databases">cd 00-start-the-databases</pre></div><div class="step"><div class="lbl"><span>2</span>Set up this chapter's Python (first time only)</div><pre class="" data-run="1" data-copy="uv sync">uv sync</pre></div><div class="step"><div class="lbl"><span>3</span>Start Postgres and Qdrant</div><pre class="" data-run="1" data-copy="docker compose up -d">docker compose up -d</pre></div><div class="step"><div class="lbl"><span>4</span>Check what is inside</div><pre class="" data-run="1" data-copy="uv run python check_databases.py">uv run python check_databases.py</pre></div>
 <h2>Proof it worked</h2><div class="note" style="margin:-4px 0 8px">The last command should print this:</div><pre class="out" data-copy="Postgres tools_database &gt; warehouses.inventory
-   Berlin Distribution Center     727 products, 35194 units in stock
-   Hamburg North Warehouse        717 products, 35498 units in stock
-   Lyon Regional Warehouse        724 products, 36014 units in stock
-   Marseille Mediterranean Hub    724 products, 35024 units in stock
-   Munich Logistics Hub           716 products, 33692 units in stock
-   Paris Central Depot            722 products, 34932 units in stock
+   Berlin Distribution Center     734 products, 38340 units in stock
+   Hamburg North Warehouse        751 products, 38856 units in stock
+   Lyon Regional Warehouse        723 products, 35605 units in stock
+   Marseille Mediterranean Hub    742 products, 37495 units in stock
+   Munich Logistics Hub           750 products, 39381 units in stock
+   Paris Central Depot            750 products, 39057 units in stock
 Postgres tools_database &gt; shopping_carts.shopping_cart_items
-    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B09WCL37Z4&#x27;, 1, Decimal(&#x27;24.99&#x27;))
-    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B0BMXG42VN&#x27;, 2, Decimal(&#x27;39.99&#x27;))
+    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B09QGN5YT6&#x27;, 1, Decimal(&#x27;13.99&#x27;))
+    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B0C747Q3K1&#x27;, 2, Decimal(&#x27;25.99&#x27;))
 Postgres langgraph_db: reachable (empty until a later chapter saves the first conversation)
 Qdrant collections: none yet (the next chapters create them)">Postgres tools_database &gt; warehouses.inventory
-   Berlin Distribution Center     727 products, 35194 units in stock
-   Hamburg North Warehouse        717 products, 35498 units in stock
-   Lyon Regional Warehouse        724 products, 36014 units in stock
-   Marseille Mediterranean Hub    724 products, 35024 units in stock
-   Munich Logistics Hub           716 products, 33692 units in stock
-   Paris Central Depot            722 products, 34932 units in stock
+   Berlin Distribution Center     734 products, 38340 units in stock
+   Hamburg North Warehouse        751 products, 38856 units in stock
+   Lyon Regional Warehouse        723 products, 35605 units in stock
+   Marseille Mediterranean Hub    742 products, 37495 units in stock
+   Munich Logistics Hub           750 products, 39381 units in stock
+   Paris Central Depot            750 products, 39057 units in stock
 Postgres tools_database &gt; shopping_carts.shopping_cart_items
-    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B09WCL37Z4&#x27;, 1, Decimal(&#x27;24.99&#x27;))
-    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B0BMXG42VN&#x27;, 2, Decimal(&#x27;39.99&#x27;))
+    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B09QGN5YT6&#x27;, 1, Decimal(&#x27;13.99&#x27;))
+    (&#x27;123&#x27;, &#x27;456&#x27;, &#x27;B0C747Q3K1&#x27;, 2, Decimal(&#x27;25.99&#x27;))
 Postgres langgraph_db: reachable (empty until a later chapter saves the first conversation)
 Qdrant collections: none yet (the next chapters create them)</pre>
-<h2>Good to know</h2><div class="step"><div class="lbl">Start over with fresh data</div><pre class="" data-copy="docker compose down -v
+<h2>Good to know</h2><div class="step"><div class="lbl">Start over with fresh data</div><pre class="" data-run="1" data-copy="docker compose down -v
 docker compose up -d">docker compose down -v
 docker compose up -d</pre><div class="note">This deletes everything in both databases, including anything later chapters loaded.</div></div>
-<h2>Files in this chapter</h2><table><tr><td>docker-compose.yml</td><td>Starts Postgres (port 5433) and Qdrant (port 6333)</td></tr><tr><td>00_create_databases.sql</td><td>Creates the <code>tools_database</code> database</td></tr><tr><td>load_tools_db.sh</td><td>Loads the two seed files into <code>tools_database</code></td></tr><tr><td>01_inventory.sql</td><td>Creates <code>warehouses.inventory</code> and fills it with fake stock</td></tr><tr><td>02_shopping_cart.sql</td><td>Creates the cart table and adds 2 demo rows</td></tr><tr><td>sql/</td><td>The table designs (columns and rules) for the inventory and the cart</td></tr><tr><td>generate_inventory.py</td><td>Optional: makes a new <code>01_inventory.sql</code> with different random stock</td></tr><tr><td>check_databases.py</td><td>Prints what is in both databases</td></tr><tr><td>pyproject.toml, uv.lock</td><td>This chapter's Python packages (<code>uv sync</code> installs them)</td></tr></table>
+<h2>Files in this chapter</h2><div class="note" style="margin:-4px 0 8px">Each name opens the file on GitHub. ▶ Overview plays a short walkthrough of that file.</div><table><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/docker-compose.yml" target="_blank">docker-compose.yml</a></td><td><button class="ovb" data-v="overviews/docker-compose.yml.mp4" data-t="docker-compose.yml">▶ Overview</button></td><td>Starts Postgres (port 5433) and Qdrant (port 6333)</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/00_create_databases.sql" target="_blank">00_create_databases.sql</a></td><td><button class="ovb" data-v="overviews/00_create_databases.sql.mp4" data-t="00_create_databases.sql">▶ Overview</button></td><td>Creates the <code>tools_database</code> database</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/load_tools_db.sh" target="_blank">load_tools_db.sh</a></td><td><button class="ovb" data-v="overviews/load_tools_db.sh.mp4" data-t="load_tools_db.sh">▶ Overview</button></td><td>Loads the two seed files into <code>tools_database</code></td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/01_inventory.sql" target="_blank">01_inventory.sql</a></td><td><button class="ovb" data-v="overviews/01_inventory.sql.mp4" data-t="01_inventory.sql">▶ Overview</button></td><td>Creates <code>warehouses.inventory</code> and fills it with fake stock for the 1,000 products</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/02_shopping_cart.sql" target="_blank">02_shopping_cart.sql</a></td><td><button class="ovb" data-v="overviews/02_shopping_cart.sql.mp4" data-t="02_shopping_cart.sql">▶ Overview</button></td><td>Creates the cart table and adds 2 demo rows</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/sql/warehouse_management.sql" target="_blank">sql/warehouse_management.sql</a></td><td><button class="ovb" data-v="overviews/sql__warehouse_management.sql.mp4" data-t="sql/warehouse_management.sql">▶ Overview</button></td><td>The design (columns and rules) of the stock table</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/sql/shopping_cart_table.sql" target="_blank">sql/shopping_cart_table.sql</a></td><td><button class="ovb" data-v="overviews/sql__shopping_cart_table.sql.mp4" data-t="sql/shopping_cart_table.sql">▶ Overview</button></td><td>The design of the cart table</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/generate_inventory.py" target="_blank">generate_inventory.py</a></td><td><button class="ovb" data-v="overviews/generate_inventory.py.mp4" data-t="generate_inventory.py">▶ Overview</button></td><td>Optional: rebuilds <code>01_inventory.sql</code> from the 1,000 products in <code>../data</code></td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/check_databases.py" target="_blank">check_databases.py</a></td><td><button class="ovb" data-v="overviews/check_databases.py.mp4" data-t="check_databases.py">▶ Overview</button></td><td>Prints what is in both databases</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/pyproject.toml" target="_blank">pyproject.toml</a></td><td><button class="ovb" data-v="overviews/pyproject.toml.mp4" data-t="pyproject.toml">▶ Overview</button></td><td>This chapter's Python packages (<code>uv sync</code> installs them)</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/uv.lock" target="_blank">uv.lock</a></td><td></td><td>The exact package versions</td></tr></table>
 <h2>Resources</h2><table>
+<tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/tree/main/00-start-the-databases" target="_blank">Code on GitHub ↗</a></td><td>Every file in this chapter</td></tr>
 <tr><td><a href="slides.pdf" target="_blank">slides.pdf</a></td><td>The slides from the video</td></tr>
 <tr><td><a href="transcript.html" target="_blank">Raw text</a></td><td>The video's narration, slide by slide (<a href="transcript.txt" download>.txt</a>)</td></tr>
-<tr><td><a href="README.md" target="_blank">README.md</a></td><td>The full chapter notes</td></tr></table>
-<div class="note" style="margin-top:20px">Folder: <code>D:\TradingClasses\Agentic\agentic-bootcamp-coding-gym\00-start-the-databases</code> · Full notes: <a href="README.md" target="_blank">README.md</a></div>
-</div><script>
+<tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/00-start-the-databases/README.md" target="_blank">README.md ↗</a></td><td>The full chapter notes, on GitHub</td></tr></table>
+<div class="note" style="margin-top:20px">Chapter code: <a href="https://github.com/ama66/agentic-handson-Bootcamp/tree/main/00-start-the-databases" target="_blank">https://github.com/ama66/agentic-handson-Bootcamp/tree/main/00-start-the-databases</a></div>
+</div></div>
+<div class="term"><div class="bar">⌨ <b>Terminal</b> · 00-start-the-databases · <span id="tstate">not connected</span><span class="sp"></span><button id="hideterm">Hide</button></div><div id="xt"></div></div>
+<div id="ovm" class="ovm"><div class="ovbox"><div class="ovh"><b id="ovt"></b><button id="ovx" title="Close (Esc)">✕</button></div><video id="ovv" controls></video></div></div>
+<template id="offmsg"><div class="off"><b>Get a terminal right here</b><ol>
+<li>In the course folder, double-click <code>Start Terminal.bat</code> (first time: it takes a minute to set up).</li>
+<li>Your browser opens the course with a live terminal. Or click below once it is running.</li></ol>
+<a class="big" href="http://127.0.0.1:8765/00-start-the-databases/lesson.html">Open this chapter with the terminal →</a>
+<p class="note">The terminal opens in this chapter's folder. Each command on the left gets a ▶ Run button that types it in for you.</p></div></template>
+<script>
 document.querySelectorAll('pre[data-copy]').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';
 b.onclick=()=>{navigator.clipboard.writeText(p.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})};p.appendChild(b)});
 const v=document.querySelector('video');if(v)v.addEventListener('ended',()=>{try{parent.postMessage('lessonEnded','*')}catch(e){}});
+
+document.querySelectorAll('.ovb').forEach(b=>b.onclick=()=>{const v=document.getElementById('ovv');v.src=b.dataset.v;document.getElementById('ovt').textContent=b.dataset.t+' · overview';document.getElementById('ovm').classList.add('on');v.play().catch(()=>{})});
+const closeOv=()=>{const v=document.getElementById('ovv');v.pause();v.removeAttribute('src');v.load();document.getElementById('ovm').classList.remove('on')};
+document.getElementById('ovx').onclick=closeOv; document.getElementById('ovm').onclick=e=>{if(e.target.id==='ovm')closeOv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+
+const LIVE = location.protocol==='http:' && location.host==='127.0.0.1:8765';
+const CH = document.body.dataset.chapter;
+let term=null, sock=null, fit=null;
+function send(d){ if(sock&&sock.readyState===1) sock.send(JSON.stringify({t:'in',d})); }
+const SKEY='abcgym:steps:'+CH, steps=[...document.querySelectorAll('.step')];
+const loadSteps=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return []}};
+function markStep(i,on){ const st=steps[i]; if(!st) return; st.classList.toggle('done',on);
+  const n=st.querySelector('.lbl span'); if(n){ if(!n.dataset.n) n.dataset.n=n.textContent; n.textContent=on?'✓':n.dataset.n; }
+  const d=new Set(loadSteps()); on?d.add(i):d.delete(i); try{localStorage.setItem(SKEY,JSON.stringify([...d]))}catch(e){} }
+loadSteps().forEach(i=>markStep(i,true));
+steps.forEach((st,i)=>{const n=st.querySelector('.lbl span'); if(n){n.title='Click to tick or untick this step'; n.onclick=()=>markStep(i,!st.classList.contains('done'));}});
+document.getElementById('resetsteps').onclick=()=>steps.forEach((_,i)=>markStep(i,false));
+document.querySelectorAll('pre[data-run]').forEach(p=>{const b=document.createElement('button');b.className='run';b.textContent='▶ Run';
+  b.onclick=()=>{ send(p.dataset.copy.split('\n').join('\r')+'\r'); const i=steps.indexOf(p.closest('.step')); if(i>=0) markStep(i,true); if(term) term.focus(); }; p.appendChild(b)});
+document.getElementById('hideterm').onclick=()=>{document.body.classList.add('noterm');setTimeout(()=>fit&&fit.fit(),50)};
+document.querySelector('.showterm').onclick=()=>{document.body.classList.remove('noterm');setTimeout(()=>fit&&fit.fit(),50)};
+function loadCss(h){const l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}
+function loadJs(s){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+async function start(){
+  if(!LIVE){ document.getElementById('xt').innerHTML=document.getElementById('offmsg').innerHTML; return; }
+  loadCss('/terminal_server/static/xterm.css');
+  await loadJs('/terminal_server/static/xterm.js');
+  await loadJs('/terminal_server/static/addon-fit.js');
+  term=new Terminal({fontFamily:'Consolas,ui-monospace,monospace',fontSize:14,cursorBlink:true,theme:{background:'#0b0d12'}});
+  fit=new FitAddon.FitAddon(); term.loadAddon(fit); term.open(document.getElementById('xt')); fit.fit();
+  sock=new WebSocket('ws://127.0.0.1:8765/terminal?chapter='+encodeURIComponent(CH)+'&rows='+term.rows+'&cols='+term.cols);
+  sock.onopen=()=>{document.body.classList.add('live');markStep(0,true);document.getElementById('tstate').textContent='connected';term.focus()};
+  sock.onmessage=e=>term.write(e.data);
+  sock.onclose=()=>{document.body.classList.remove('live');document.getElementById('tstate').textContent='closed - reload the page for a new terminal';};
+  term.onData(send);
+  const rs=()=>{fit.fit(); if(sock.readyState===1) sock.send(JSON.stringify({t:'size',rows:term.rows,cols:term.cols}))};
+  window.addEventListener('resize',rs); new ResizeObserver(rs).observe(document.getElementById('xt'));
+}
+start().catch(()=>{document.getElementById('xt').innerHTML='<div class="off">Could not load the terminal. Make sure Start Terminal.bat is still running, then reload.</div>'});
 </script></body></html>

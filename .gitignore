@@ -5,3 +5,6 @@ __pycache__/
 
 # videos stay on your PC, not on GitHub
 *.mp4
+
+# Amazon data stays on your PC for now (large, and Amazon-review license)
+data/*.jsonl

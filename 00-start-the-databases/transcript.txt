@@ -6,20 +6,20 @@ Video narration (raw text)
 [Slide 1: Title]
 Chapter zero. Goal: start the two databases that every other chapter uses.
 
-[Slide 2: The goal]
-Postgres holds the warehouse stock and the shopping carts. Qdrant will hold the products for search. It starts empty.
-
-[Slide 3: Inputs]
+[Slide 2: Inputs]
 You need Docker Desktop running, and uv. No API keys.
 
-[Slide 4: How to run it]
-In the chapter folder, run uv sync, then docker compose up dash d, then the check script.
+[Slide 3: Outputs]
+You get Postgres with stock for the one thousand course products in six warehouses, plus two demo cart rows. And an empty Qdrant.
 
-[Slide 5: Outputs]
-You get Postgres with stock for one thousand products in six warehouses, plus two demo cart rows. And an empty Qdrant.
+[Slide 4: How the code works]
+Here is how it works. You run docker compose up. Docker starts Postgres. On its first start, Postgres creates a second database, then loads the warehouse stock and the shopping cart into it. Docker also starts Qdrant, which stays empty for now. Last, the check script reads both databases and prints what is inside.
+
+[Slide 5: How to run it]
+In the chapter folder, run uv sync, then docker compose up dash d, then the check script. On the chapter page, the run buttons do it for you.
 
 [Slide 6: Proof it worked]
-If the check prints the warehouses, the two cart rows, and no Qdrant collections, you're done.
+If the check prints six warehouses, the two cart rows, and no Qdrant collections, you're done.
 
-[Slide 7: Good to know]
-Next: load one thousand products into Qdrant.
+[Slide 7: Next]
+To start over with fresh data, run docker compose down dash v, then up again. That's chapter zero.

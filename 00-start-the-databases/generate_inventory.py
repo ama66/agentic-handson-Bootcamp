@@ -1,82 +1,64 @@
-"""Generate a FAKE warehouses.inventory dataset that mimics the table shown in the
-FEB 17 videos (DBeaver view of tools_database). Writes 01_inventory.sql.
-The table DDL is read verbatim from ./sql/warehouse_management.sql (FEB 10 Video 5).
+"""Makes 01_inventory.sql: fake warehouse stock for the course's 1,000 real products.
 
-Columns seen on screen: id, warehouse_id, product_id, total_quantity, reserved_quantity,
-available_quantity, warehouse_location, warehouse_name, updated_at.
-Everything except the few "seen in video" rows below is random (seeded, reproducible).
+Same rules as the bootcamp notebook week_5/04-Warehouse-Agent-Database.ipynb:
+6 warehouses, each product has a 75% chance to be stocked in each warehouse,
+with a random amount from 1 to 100. A fixed seed (42) gives everyone the same numbers.
+The bootcamp read the product IDs from Qdrant; here they come from the data file,
+so this chapter does not need Qdrant to be loaded first.
+
+Run:  uv run python generate_inventory.py
 """
-import random, string, datetime
+import json
+import pathlib
+import random
 
 random.seed(42)
+HERE = pathlib.Path(__file__).parent
+DATA = HERE.parent / "data" / "meta_Electronics_2022_2023_with_category_ratings_100_sample_1000.jsonl"
 
-WAREHOUSES = [
-    ("DE-BER-01", "Berlin, Germany",     "Berlin Distribution Center"),
-    ("FR-LYO-01", "Lyon, France",        "Lyon Regional Warehouse"),
-    ("DE-MUN-01", "Munich, Germany",     "Munich Logistics Hub"),
-    ("FR-MAR-01", "Marseille, France",   "Marseille Mediterranean Hub"),
-    ("DE-HAM-01", "Hamburg, Germany",    "Hamburg North Warehouse"),
-    ("FR-PAR-01", "Paris, France",       "Paris Central Depot"),
+# Copied from the bootcamp notebook (same order)
+warehouses = [
+    {"warehouse_id": "DE-BER-01", "warehouse_location": "Berlin, Germany", "warehouse_name": "Berlin Distribution Center"},
+    {"warehouse_id": "DE-MUN-01", "warehouse_location": "Munich, Germany", "warehouse_name": "Munich Logistics Hub"},
+    {"warehouse_id": "DE-HAM-01", "warehouse_location": "Hamburg, Germany", "warehouse_name": "Hamburg North Warehouse"},
+    {"warehouse_id": "FR-PAR-01", "warehouse_location": "Paris, France", "warehouse_name": "Paris Central Depot"},
+    {"warehouse_id": "FR-LYO-01", "warehouse_location": "Lyon, France", "warehouse_name": "Lyon Regional Warehouse"},
+    {"warehouse_id": "FR-MAR-01", "warehouse_location": "Marseille, France", "warehouse_name": "Marseille Mediterranean Hub"},
 ]
 
-# Rows/values visible in the videos -> kept exactly so the demo answers match.
-SEEN = {
-    "B09WCL37Z4": {"DE-BER-01": 16, "FR-LYO-01": 64, "DE-MUN-01": 7, "FR-MAR-01": 50, "DE-HAM-01": 80, "FR-PAR-01": 0},
-    "B0BMXG42VN": {"DE-BER-01": 19, "FR-LYO-01": 64, "FR-MAR-01": 39, "FR-PAR-01": 76},
-}
-SEEN_BERLIN = {  # Berlin rows visible in the DBeaver screenshot
-    "B09QCJC2GM": 51, "B09Q1G1298": 11, "B09R1WB2S5": 27, "B0C2C87FW3": 46, "B0BJB5J216": 31,
-    "B09Q9C6MG1": 19, "B0BQCG3T3B": 14, "B0CFLNNB4V": 71, "B0BQYN54PZ": 84, "B09Q5M5W8R": 76,
-    "B0BRXDR9GF": 4, "B0BM62JL8H": 27, "B0C5CLD1HF": 76, "B0CH6P8DYF": 18, "B0BQMX8XZV": 5,
-    "B0BQ6PVB8S": 66, "B09R1TMXR3": 86, "B09DKGPST6": 30, "B0B9JF64DM": 92, "B0B4PW3CR9": 10,
-    "B09XX3J786": 28, "B0BZQ5YKKY": 29, "B0B1GXQ78F": 47, "B09YZ57GBB": 92,
-}
-EXTRA_DEMO = ["B0CSG1QF6V"]   # product used in the notebook-04 test queries
 
-def asin():
-    return "B0" + random.choice("9ABC") + "".join(random.choices(string.ascii_uppercase + string.digits, k=7))
+def generate_inventory_data(warehouses, product_ids, availability_rate=0.75):
+    """Copied from the bootcamp notebook."""
+    inventory_records = []
+    for warehouse in warehouses:
+        for product_id in product_ids:
+            # 75% chance the product is available in this warehouse
+            if random.random() < availability_rate:
+                total_quantity = random.randint(0, 100)
+                # Only add to inventory if quantity > 0
+                if total_quantity > 0:
+                    inventory_records.append({
+                        "warehouse_id": warehouse["warehouse_id"],
+                        "warehouse_location": warehouse["warehouse_location"],
+                        "warehouse_name": warehouse["warehouse_name"],
+                        "product_id": product_id,
+                        "total_quantity": total_quantity,
+                        "reserved_quantity": 0,
+                    })
+    return inventory_records
 
-products = list(dict.fromkeys(list(SEEN) + list(SEEN_BERLIN) + EXTRA_DEMO))
-while len(products) < 1000:
-    a = asin()
-    if a not in products:
-        products.append(a)
 
-base = datetime.datetime(2026, 2, 13, 15, 54, 30, 764000)
-rows = []
-for p in products:
-    for wid, loc, name in WAREHOUSES:
-        if p in SEEN:
-            if wid not in SEEN[p]:
-                continue
-            total = SEEN[p][wid]
-        elif p in SEEN_BERLIN and wid == "DE-BER-01":
-            total = SEEN_BERLIN[p]
-        else:
-            if random.random() > 0.72:          # not every product is stocked everywhere
-                continue
-            total = random.randint(0, 100)
-        reserved = 0 if random.random() < 0.9 else random.randint(0, min(5, total))
-        if p in SEEN or p in SEEN_BERLIN:
-            reserved = 0                         # the video shows these with nothing reserved
-        if p == "B0BMXG42VN" and wid == "FR-PAR-01":
-            reserved = 3
-        ts = base + datetime.timedelta(milliseconds=random.randint(0, 2000))
-        rows.append((wid, p, total, reserved, loc, name, ts))
+product_ids = [json.loads(line)["parent_asin"] for line in DATA.open()]
+rows = generate_inventory_data(warehouses, product_ids, availability_rate=0.75)
 
-import pathlib
-ddl = (pathlib.Path(__file__).parent / "sql" / "warehouse_management.sql").read_text()
-
-with open("01_inventory.sql", "w") as f:
-    f.write("-- FAKE data generated by generate_inventory.py (mimics the table in the FEB 10/17 videos)\n")
+ddl = (HERE / "sql" / "warehouse_management.sql").read_text()
+with open(HERE / "01_inventory.sql", "w") as f:
+    f.write("-- Fake warehouse stock for the course's 1,000 products. Made by generate_inventory.py\n")
     f.write("DROP TABLE IF EXISTS warehouses.inventory CASCADE;\n")
     f.write(ddl + "\n\n")
-    f.write("""INSERT INTO warehouses.inventory
-    (warehouse_id, product_id, total_quantity, reserved_quantity, warehouse_location, warehouse_name, updated_at)
-VALUES
-""")
+    f.write("INSERT INTO warehouses.inventory\n    (warehouse_id, warehouse_location, warehouse_name, product_id, total_quantity, reserved_quantity)\nVALUES\n")
     f.write(",\n".join(
-        f"    ('{w}', '{p}', {t}, {r}, '{l}', '{n}', '{ts:%Y-%m-%d %H:%M:%S.%f}')"
-        for w, p, t, r, l, n, ts in rows))
+        f"    ('{r['warehouse_id']}', '{r['warehouse_location']}', '{r['warehouse_name']}', '{r['product_id']}', {r['total_quantity']}, {r['reserved_quantity']})"
+        for r in rows))
     f.write(";\n")
-print(f"{len(products)} products, {len(rows)} inventory rows -> 01_inventory.sql")
+print(f"{len(product_ids)} products, {len(rows)} stock rows -> 01_inventory.sql")

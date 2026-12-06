@@ -1,5 +1,5 @@
-# Set up this lesson's Python environment:  uv sync
-# Then run the lesson with:  uv run ...   (see README.md)
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run ...   (see README.md)
 [project]
 name = "lesson-00-start-the-databases"
 version = "0.1.0"

@@ -1,6 +1,6 @@
 """Goal: confirm both databases are up and Postgres has the fake data loaded.
 
-Run:  python check_databases.py
+Run:  uv run python check_databases.py
 """
 import psycopg2
 from qdrant_client import QdrantClient

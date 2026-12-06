@@ -26,6 +26,19 @@ pre.out{color:#7bd88f}
 table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}td:first-child{white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfd3de}
 .catch{background:#1b2a22;border:1px solid #2d5240;border-radius:12px;padding:12px 16px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
+body.split{display:flex;height:100vh;overflow:hidden}
+body.split .left{flex:1;overflow:auto;min-width:0}
+.term{width:44%;min-width:340px;border-left:1px solid var(--line);background:#0b0d12;display:flex;flex-direction:column}
+.term .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.term .bar b{color:var(--text)}.term .bar .sp{flex:1}
+.term .bar button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+#xt{flex:1;padding:6px 4px 4px 8px;min-height:0}
+.term .off{padding:22px;color:#cfd3de;line-height:1.6}.term .off ol{padding-left:20px}.term .off a.big{display:inline-block;margin-top:10px;background:#263052;border:1px solid var(--acc);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+body.noterm .term{display:none}
+.showterm{position:fixed;right:12px;top:10px;display:none;background:#263052;border:1px solid var(--acc);color:#fff;border-radius:8px;padding:6px 12px;font:13px system-ui;cursor:pointer;z-index:5}
+body.noterm .showterm{display:block}
+.run{position:absolute;top:8px;right:70px;background:#1d3a2c;color:#fff;border:1px solid var(--ok);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;display:none}
+body.live .run{display:block}
 </style></head><body><div class="wrap">
 <div class="kick">Agentic Bootcamp Coding Gym · Course preview</div>
 <h1>Course preview</h1>
@@ -41,6 +54,7 @@ table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);pa
 <h2>Skip any chapter</h2><div class="catch">Every chapter comes with its inputs ready-made. One catch-up command loads them, so you never have to run the earlier chapters first.</div>
 <h2>What you need</h2><div class="card"><ul><li>Docker Desktop</li><li><code>uv</code> (it sets up Python for each chapter)</li><li>API keys in a <code>.env</code> file in the course folder: OpenAI, LangSmith, and Groq as a backup model. Copy <code>.env.example</code> to start.</li></ul></div>
 <h2>Resources</h2><table>
+<tr><td><a href="code.html" target="_blank">Code</a></td><td>Every file in this chapter, to read in the browser</td></tr>
 <tr><td><a href="slides.pdf" target="_blank">slides.pdf</a></td><td>The slides from the video</td></tr>
 <tr><td><a href="transcript.html" target="_blank">Raw text</a></td><td>The video's narration, slide by slide (<a href="transcript.txt" download>.txt</a>)</td></tr></table>
 </div><script>

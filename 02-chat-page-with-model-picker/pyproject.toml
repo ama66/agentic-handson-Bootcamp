@@ -1,0 +1,16 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  docker compose up --build -d   (or: uv run streamlit run src/app.py)
+[project]
+name = "chapter-02-chat-page-with-model-picker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.57.0",
+    "groq>=1.0.0",
+    "ipykernel>=7.1.0",
+    "openai>=2.15.0",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.12.0",
+    "python-dotenv>=1.2.1",
+    "streamlit>=1.52.2",
+]
