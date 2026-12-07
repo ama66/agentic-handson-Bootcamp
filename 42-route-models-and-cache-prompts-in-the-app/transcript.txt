@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 42
+Route between models and track cache hits in the app
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty two. Goal: put week six into the app. Every agent falls back between models, and logs its cached tokens.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, the collections and memory tables, and your keys.
+
+[Slide 3: Outputs]
+The chat page works as before, now with model fallback, and LangSmith shows the model and cached tokens for each agent call.
+
+[Slide 4: How the code works]
+Here is how it works. Each agent loads a prompt per model from YAML, then calls models through LiteLLM in order until one answers, and logs the usage with cached tokens.
+
+[Slide 5: How to run it]
+Run uv sync, start the services, and use the chat page.
+
+[Slide 6: Proof it worked]
+You're done when the agent answers through the fallback list.
+
+[Slide 7: Next]
+That's chapter forty two, and the end of week six.

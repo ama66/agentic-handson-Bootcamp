@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 04
+Cut the Amazon Electronics data down to the bootcamp's 1,000 products and their reviews
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter four. Goal: cut the huge Amazon Electronics data down to the bootcamp's one thousand products, and every review of those products.
+
+[Slide 2: Inputs]
+You need the two Amazon Electronics files from the Amazon Reviews twenty twenty-three site: the product file and the reviews file, in your downloads folder. No keys and no databases.
+
+[Slide 3: Outputs]
+You get two files in the course data folder: one thousand products, and one hundred twenty-two thousand reviews of those products. Every later chapter uses them.
+
+[Slide 4: How the code works]
+Here is how it works. The script reads one point six million products and keeps the ones first sold in twenty twenty-two or later, with a category and at least a hundred ratings. That leaves about seventeen thousand. It picks one thousand at random, the same way the notebook does. Then it reads forty-four million reviews and keeps the ones for those products.
+
+[Slide 5: How to run it]
+In the chapter folder, run uv sync, then run cut data dot py with your downloads folder. It takes about ten minutes.
+
+[Slide 6: Proof it worked]
+You're done when the script says it picked one thousand products and kept one hundred twenty-two thousand, eight hundred forty reviews.
+
+[Slide 7: Next]
+If the two files are already in your data folder, you can skip this chapter. That's chapter four.

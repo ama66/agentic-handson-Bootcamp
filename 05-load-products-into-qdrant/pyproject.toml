@@ -1,0 +1,17 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run python load_products.py   (see README.md)
+[project]
+name = "chapter-05-load-products-into-qdrant"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "openai",
+    "qdrant-client",
+    "python-dotenv",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false

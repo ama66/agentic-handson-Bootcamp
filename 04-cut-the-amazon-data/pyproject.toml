@@ -1,0 +1,15 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run python cut_data.py "C:\Users\<you>\Downloads"   (see README.md)
+[project]
+name = "chapter-04-cut-the-amazon-data"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "matplotlib",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false

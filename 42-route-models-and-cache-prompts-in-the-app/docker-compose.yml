@@ -1,0 +1,33 @@
+# Runs the chat page (8501) and the multi-agent API with model routing (8000).
+# Copied from the bootcamp (Week 6, 007 FEB 17). Changes for the course:
+#   - the keys come from the course .env, one folder up
+#   - no Qdrant or Postgres here: it uses chapter 00's, by joining its network (course_default)
+services:
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: apps/chatbot_ui/Dockerfile
+    ports:
+      - 8501:8501
+    env_file:
+      - ../.env
+    restart: unless-stopped
+    volumes:
+      - ./apps/chatbot_ui/src:/app/apps/chatbot_ui/src
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - 8000:8000
+    env_file:
+      - ../.env
+    restart: unless-stopped
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+
+networks:
+  default:
+    name: course_default
+    external: true

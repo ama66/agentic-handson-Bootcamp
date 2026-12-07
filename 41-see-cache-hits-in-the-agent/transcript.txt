@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 41
+Log how many prompt tokens were cached in every agent call
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty one. Goal: in the multi agent graph, record how many prompt tokens were cached in every agent call, and see it in LangSmith.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, the memory tables, and your OpenAI key. Each has a catch up script if you skipped its chapter.
+
+[Slide 3: Outputs]
+You get the three agent answer, and in LangSmith each agent call shows its cached tokens.
+
+[Slide 4: How the code works]
+Here is how it works. After every model call, each agent writes the token usage, including cached tokens, into its LangSmith span's metadata. Agents that run many times with the same long prompt start show cache hits.
+
+[Slide 5: How to run it]
+Run uv sync and any catch ups, then prompt caching agent dot py, and open the trace.
+
+[Slide 6: Proof it worked]
+You're done when the agents' spans in LangSmith show cached tokens.
+
+[Slide 7: Next]
+That's chapter forty one.

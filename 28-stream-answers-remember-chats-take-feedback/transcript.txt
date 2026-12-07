@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 28
+Stream answers, remember each chat, and take thumbs up/down in the app
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty eight. Goal: put week four into the app. The chat page shows progress as the agent works, remembers each conversation, and takes thumbs up or down.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, the hybrid and reviews collections, and your keys.
+
+[Slide 3: Outputs]
+The chat page shows progress, then the answer. Follow-ups remember the conversation. Thumbs and comments go to LangSmith.
+
+[Slide 4: How the code works]
+Here is how it works. The page sends the question with its session's thread I D. The A P I streams the graph with a Postgres checkpointer, and sends each progress message as a server sent event, then the final answer. Thumbs and comments go to a feedback endpoint, which attaches them to the trace in LangSmith.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, start the services, and chat. Ask a follow up, and try the thumbs.
+
+[Slide 6: Proof it worked]
+You're done when progress streams in, and the follow-up knows which speaker you mean.
+
+[Slide 7: Next]
+Each browser session gets its own thread, so a new tab starts a fresh conversation. That's chapter twenty eight, and the end of week four.

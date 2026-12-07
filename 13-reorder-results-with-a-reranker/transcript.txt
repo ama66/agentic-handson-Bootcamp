@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 13
+Put the search results in a better order with a reranker
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirteen. Goal: take the twenty products hybrid search finds, and let a reranker put them in a better order.
+
+[Slide 2: Inputs]
+You need chapter twelve's hybrid collection, your OpenAI key, and a Cohere key. Cohere gives free trial keys.
+
+[Slide 3: Outputs]
+You get the top ten in search order, then the top ten after reranking, each with its old position and a relevance score.
+
+[Slide 4: How the code works]
+Here is how it works. Hybrid search is fast but rough. It finds twenty candidates. The reranker is slower but sharper: it reads the question and each product's text together, and scores how well they match. Then we sort by that score.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if you skipped chapter twelve, then rerank dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see both lists. Look at the old positions: products that move up a lot are the ones the search scores underrated.
+
+[Slide 7: Next]
+Try a question with a typo, or a long one, and see how much the order changes. That's chapter thirteen.

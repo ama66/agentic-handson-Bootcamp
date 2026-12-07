@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 46
+Load the items and reviews collections into a Qdrant Cloud cluster
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty six. Goal: put the items and reviews collections into a Qdrant Cloud cluster, instead of the local Qdrant.
+
+[Slide 2: Inputs]
+You need a Qdrant Cloud cluster, its address and key, and your OpenAI key.
+
+[Slide 3: Outputs]
+You get both collections in your cloud cluster, and searches that run against it.
+
+[Slide 4: How the code works]
+Here is how it works. The only real change is the client: it connects to the cloud cluster with its address and an A P I key. Then it's the same ingestion as chapters twelve and twenty four.
+
+[Slide 5: How to run it]
+Run uv sync, then qdrant cloud dot py.
+
+[Slide 6: Proof it worked]
+You're done when the cluster's dashboard shows both collections.
+
+[Slide 7: Next]
+That's chapter forty six.

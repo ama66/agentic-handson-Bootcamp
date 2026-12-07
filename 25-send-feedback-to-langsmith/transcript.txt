@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 25
+Attach a thumbs up or down, and a comment, to a trace in LangSmith
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty five. Goal: attach human feedback, a thumbs up or down and a comment, to a trace in LangSmith.
+
+[Slide 2: Inputs]
+You only need your LangSmith key.
+
+[Slide 3: Outputs]
+You get a small traced run, with three kinds of feedback attached: a score, a comment, and both together.
+
+[Slide 4: How the code works]
+Here is how it works. Feedback always points at one run, by its I D. The script makes a small traced run, then calls create feedback three times: with a score, with a text, and with both.
+
+[Slide 5: How to run it]
+Run uv sync, then human feedback dot py, then look at the run in LangSmith.
+
+[Slide 6: Proof it worked]
+You're done when the run in LangSmith shows the three feedback entries.
+
+[Slide 7: Next]
+In LangSmith you can filter runs by feedback, and find every thumbs down. That's chapter twenty five.

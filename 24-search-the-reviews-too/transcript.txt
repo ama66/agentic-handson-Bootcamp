@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 24
+Put the product reviews in Qdrant, and give the agent a tool that searches them
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty four. Goal: put the product reviews into their own Qdrant collection, and build a second tool that searches the reviews of chosen products only.
+
+[Slide 2: Inputs]
+You need the hybrid collection, the reviews file, and your OpenAI key. Embedding all the reviews costs about fifteen cents.
+
+[Slide 3: Outputs]
+You get a reviews collection with one point per review, and searches for bad quality reviews of chosen products.
+
+[Slide 4: How the code works]
+Here is how it works. The script takes the thousand product I Ds, keeps the reviews of those products, drops the few that are too long to embed, and embeds the rest in batches. The search tool first filters to the products you name, then searches those reviews by meaning.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then multiple tools dot py. Loading all reviews takes several minutes.
+
+[Slide 6: Proof it worked]
+You're done when the reviews collection is loaded and the search returns reviews of only the products you named.
+
+[Slide 7: Next]
+Notice that a bad quality search can still return happy reviews when there aren't many negative ones. That's chapter twenty four.

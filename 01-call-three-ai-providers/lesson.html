@@ -61,27 +61,27 @@ body.live .run{display:block}
 <video src="lesson-video.mp4" controls preload="metadata"></video>
 <div class="two">
  <div class="card in"><h3>Inputs: what you need first</h3><ul><li>An API key for each provider in the course <code>.env</code> file: <code>OPENAI_API_KEY</code>, <code>GOOGLE_API_KEY</code>, <code>GROQ_API_KEY</code></li><li><code>uv</code> installed</li><li>No databases and no earlier chapters needed</li></ul></div>
- <div class="card out"><h3>Outputs: what you get</h3><ul><li><b>Three answers</b> printed in the terminal, one per provider:</li><li class="sub">&nbsp;&nbsp;• OpenAI <code>gpt-5-nano</code>: 10 random words, plus the tokens it used</li><li class="sub">&nbsp;&nbsp;• Google <code>gemini-2.5-flash</code>: 15 random words</li><li class="sub">&nbsp;&nbsp;• Groq <code>llama-3.3-70b-versatile</code>: 20 random words</li><li>The notebook <code>llm_apis.ipynb</code> shows the same calls cell by cell, and compares OpenAI's token use at 3 reasoning levels</li></ul></div>
+ <div class="card out"><h3>Outputs: what you get</h3><ul><li><b>Three answers</b> printed in the terminal, one per provider:</li><li class="sub">&nbsp;&nbsp;• OpenAI <code>gpt-5-nano</code>: 10 random words, plus the tokens it used</li><li class="sub">&nbsp;&nbsp;• Google <code>gemini-3.5-flash-lite</code>: 15 random words</li><li class="sub">&nbsp;&nbsp;• Groq <code>openai/gpt-oss-120b</code>: 20 random words</li><li>The notebook <code>llm_apis.ipynb</code> shows the same calls cell by cell, and compares OpenAI's token use at 3 reasoning levels</li></ul></div>
 </div>
 <h2>Skipped earlier chapters?</h2><div class="catch">Nothing to catch up on. This chapter does not use anything from chapter 00.</div>
 <h2>Run it <span class="reset" id="resetsteps">Reset steps</span></h2><div class="step"><div class="lbl"><span>1</span>Go to the chapter folder (the terminal on the right already starts there; in your own terminal, start from the course folder)</div><pre class="" data-copy="cd 01-call-three-ai-providers">cd 01-call-three-ai-providers</pre></div><div class="step"><div class="lbl"><span>2</span>Set up this chapter's Python (first time only)</div><pre class="" data-run="1" data-copy="uv sync">uv sync</pre></div><div class="step"><div class="lbl"><span>3</span>Ask all three providers</div><pre class="" data-run="1" data-copy="uv run python call_llms.py">uv run python call_llms.py</pre></div><div class="step"><div class="lbl"><span>4</span>Optional: the same calls in the bootcamp notebook (Run All in Jupyter)</div><pre class="" data-run="1" data-copy="uv run jupyter lab llm_apis.ipynb">uv run jupyter lab llm_apis.ipynb</pre></div>
 <h2>Proof it worked</h2><div class="note" style="margin:-4px 0 8px">The last command should print this:</div><pre class="out" data-copy="1. OpenAI (gpt-5-nano)
-   Sure! Here are 10 random words:  1. ember 2. lattice 3. quiver 4. nectar 5. brisk 6. marigold 7. velvet 8. pivot 9. saga 10. prism
-   tokens: 24 in, 60 out
+   Here are 10 random words:  1. lantern 2. velvet 3. ripple 4. quasar 5. meadow 6. ember 7. lattice 8. prism 9. canyon 10. whisper
+   tokens: 24 in, 56 out
 
-2. Google (gemini-2.5-flash)
-   (15 random words)
+2. Google (gemini-3.5-flash-lite)
+   Here are 15 random words for you:  1. Horizon 2. Velvet 3. Lantern 4. Cipher 5. Cascade 6. Nebula 7. Pebble 8. Whisper 9. Timber 10. Anchor 11. Mosaic 12. Velvet 13. Zenith 14. Breeze 15. Fossil
 
-3. Groq (llama-3.3-70b-versatile)
+3. Groq (openai/gpt-oss-120b)
    (20 random words)">1. OpenAI (gpt-5-nano)
-   Sure! Here are 10 random words:  1. ember 2. lattice 3. quiver 4. nectar 5. brisk 6. marigold 7. velvet 8. pivot 9. saga 10. prism
-   tokens: 24 in, 60 out
+   Here are 10 random words:  1. lantern 2. velvet 3. ripple 4. quasar 5. meadow 6. ember 7. lattice 8. prism 9. canyon 10. whisper
+   tokens: 24 in, 56 out
 
-2. Google (gemini-2.5-flash)
-   (15 random words)
+2. Google (gemini-3.5-flash-lite)
+   Here are 15 random words for you:  1. Horizon 2. Velvet 3. Lantern 4. Cipher 5. Cascade 6. Nebula 7. Pebble 8. Whisper 9. Timber 10. Anchor 11. Mosaic 12. Velvet 13. Zenith 14. Breeze 15. Fossil
 
-3. Groq (llama-3.3-70b-versatile)
-   (20 random words)</pre><div class="note">The OpenAI part is from a real run. The words are random, so yours will differ. A provider whose key is missing prints <code>skipped: ... is empty in the course .env file</code>.</div>
+3. Groq (openai/gpt-oss-120b)
+   (20 random words)</pre><div class="note">The OpenAI and Google parts are from a real run. The words are random, so yours will differ. A provider whose key is missing prints <code>skipped: ... is empty in the course .env file</code>.</div>
 
 <h2>Files in this chapter</h2><div class="note" style="margin:-4px 0 8px">Each name opens the file on GitHub. ▶ Overview plays a short walkthrough of that file.</div><table><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/01-call-three-ai-providers/call_llms.py" target="_blank">call_llms.py</a></td><td><button class="ovb" data-v="overviews/call_llms.py.mp4" data-t="call_llms.py">▶ Overview</button></td><td>Asks the three providers and prints their answers</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/01-call-three-ai-providers/llm_apis.ipynb" target="_blank">llm_apis.ipynb</a></td><td><button class="ovb" data-v="overviews/llm_apis.ipynb.mp4" data-t="llm_apis.ipynb">▶ Overview</button></td><td>The bootcamp's notebook: the same calls, cell by cell</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/01-call-three-ai-providers/pyproject.toml" target="_blank">pyproject.toml</a></td><td><button class="ovb" data-v="overviews/pyproject.toml.mp4" data-t="pyproject.toml">▶ Overview</button></td><td>This chapter's Python packages (<code>uv sync</code> installs them)</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/01-call-three-ai-providers/uv.lock" target="_blank">uv.lock</a></td><td></td><td>The exact package versions</td></tr></table>
 <h2>Resources</h2><table>

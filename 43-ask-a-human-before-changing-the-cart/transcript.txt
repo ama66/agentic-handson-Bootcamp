@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 43
+Pause the agent before it changes the cart, and wait for a person's OK
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty three. Goal: before the agent adds anything to the cart, stop and wait for a person to approve or reject it.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, the memory tables, and your OpenAI key. Each has a catch up script if you skipped its chapter.
+
+[Slide 3: Outputs]
+The run stops before changing the cart. Resuming with yes adds the items, resuming with no cancels.
+
+[Slide 4: How the code works]
+Here is how it works. When the cart agent asks to add items, the graph goes to a review node that calls interrupt. The run stops and is saved by the checkpointer. Later, you resume the same thread with a command carrying the decision, and the node either runs the tool or ends.
+
+[Slide 5: How to run it]
+Run uv sync and any catch ups, then human in the loop dot py.
+
+[Slide 6: Proof it worked]
+You're done when approving adds the item and rejecting doesn't.
+
+[Slide 7: Next]
+That's chapter forty three.

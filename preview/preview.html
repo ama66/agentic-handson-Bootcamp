@@ -39,6 +39,20 @@ body.noterm .term{display:none}
 body.noterm .showterm{display:block}
 .run{position:absolute;top:8px;right:70px;background:#1d3a2c;color:#fff;border:1px solid var(--ok);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;display:none}
 body.live .run{display:block}
+.ovb{background:#263052;border:1px solid var(--acc);color:#fff;border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;white-space:nowrap}
+.ovm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20}
+.ovm.on{display:flex}.ovbox{width:min(1100px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ovh{display:flex;align-items:center;padding:8px 12px;gap:10px}.ovh b{flex:1;font:14px ui-monospace,Consolas,monospace}
+.ovh button{background:#0F7B6C;color:#fff;border:0;border-radius:50%;width:32px;height:32px;padding:0;font:700 16px/32px system-ui;cursor:pointer}
+.ovh button:hover{background:#13957f}
+.ovh{padding:10px 14px}
+#ovv{width:100%;display:block;background:#000;max-height:calc(92vh - 70px);object-fit:contain}
+.ovbox{max-height:92vh;display:flex;flex-direction:column}
+.step .lbl span{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:12px;margin-right:8px;cursor:pointer}
+.step.done .lbl span{background:var(--ok);border-color:var(--ok);color:#0b0d12}
+.step.done .lbl{color:var(--muted)}
+.step.done pre{border-color:#2d5240}
+.reset{color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;margin-left:10px;font-weight:400;text-transform:none;letter-spacing:0}
 </style></head><body><div class="wrap">
 <div class="kick">Agentic Bootcamp Coding Gym · Course preview</div>
 <h1>Course preview</h1>
@@ -52,9 +66,18 @@ body.live .run{display:block}
 <div class="card"><h3>3. Run it</h3>Copy the commands into your terminal. Each chapter has its own Python setup: <code>uv sync</code>.</div>
 <div class="card"><h3>4. Outputs</h3>What you get, and the exact output that proves it worked.</div></div>
 <h2>Skip any chapter</h2><div class="catch">Every chapter comes with its inputs ready-made. One catch-up command loads them, so you never have to run the earlier chapters first.</div>
-<h2>What you need</h2><div class="card"><ul><li>Docker Desktop</li><li><code>uv</code> (it sets up Python for each chapter)</li><li>API keys in a <code>.env</code> file in the course folder: OpenAI, LangSmith, and Groq as a backup model. Copy <code>.env.example</code> to start.</li></ul></div>
+<h2>The 48 chapters, week by week</h2><table>
+<tr><td><b>Week 1</b> · 00-09</td><td>Databases, three model APIs, chat page and API, the Amazon data, Qdrant, basic RAG, traces, an eval set, RAGAS scores</td></tr>
+<tr><td><b>Week 2</b> · 10-15</td><td>Structured answers, references, hybrid search, reranking, prompts in files and LangSmith, products next to the answer</td></tr>
+<tr><td><b>Week 3</b> · 16-22</td><td>LangGraph, query rewriting, a router, an agent that decides when to search, tool calling, the agent behind the chat page</td></tr>
+<tr><td><b>Week 4</b> · 23-28</td><td>Memory in Postgres, a reviews tool, feedback, MCP servers, streaming</td></tr>
+<tr><td><b>Week 5</b> · 29-35</td><td>Shopping cart, two agents, a coordinator, warehouse stock and its agent, the multi-agent shop in the app</td></tr>
+<tr><td><b>Week 6</b> · 36-42</td><td>LiteLLM fallback, Google ADK, A2A, prompt caching</td></tr>
+<tr><td><b>Week 7</b> · 43-47</td><td>Human approval, routing evals, a CI gate, Qdrant Cloud, approval in the app</td></tr></table>
+<p>Where the bootcamp's code broke when run (wrong Postgres port, product IDs not in the data, a duplicate stock row, and a few more), it is fixed. Each chapter's README says what changed.</p>
+<h2>What you need</h2><div class="card"><ul><li>Docker Desktop</li><li><code>uv</code> (it sets up Python for each chapter)</li><li>API keys in a <code>.env</code> file in the course folder. Copy <code>.env.example</code> to start. OpenAI and LangSmith for almost every chapter; Groq and Google for chapters 01-03, 36, 42 and 47; Cohere for chapter 13; a Qdrant Cloud cluster for chapter 46 (optional).</li></ul></div>
 <h2>Resources</h2><table>
-<tr><td><a href="code.html" target="_blank">Code</a></td><td>Every file in this chapter, to read in the browser</td></tr>
+<tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp" target="_blank">Code on GitHub ↗</a></td><td>All 48 chapter folders</td></tr>
 <tr><td><a href="slides.pdf" target="_blank">slides.pdf</a></td><td>The slides from the video</td></tr>
 <tr><td><a href="transcript.html" target="_blank">Raw text</a></td><td>The video's narration, slide by slide (<a href="transcript.txt" download>.txt</a>)</td></tr></table>
 </div><script>

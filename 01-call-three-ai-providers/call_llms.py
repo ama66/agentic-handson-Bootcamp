@@ -41,7 +41,7 @@ if has("GOOGLE_API_KEY"):
     )
     print("  ", response.text.replace("\n", " "), "\n")
 
-print("3. Groq (llama-3.3-70b-versatile)")
+print("3. Groq (openai/gpt-oss-120b)")
 if has("GROQ_API_KEY"):
     from groq import Groq
     client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
@@ -50,6 +50,6 @@ if has("GROQ_API_KEY"):
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": "can you print 20 random words?"}
         ],
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
     )
     print("  ", chat_completion.choices[0].message.content.replace("\n", " "), "\n")

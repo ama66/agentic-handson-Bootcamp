@@ -1,0 +1,18 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run python rerank.py   (see README.md)
+[project]
+name = "chapter-13-reorder-results-with-a-reranker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=2.15.0",
+    "qdrant-client>=1.17.1",
+    "cohere>=5.21.1",
+    "pandas",
+    "python-dotenv",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false

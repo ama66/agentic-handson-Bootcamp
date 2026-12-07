@@ -1,0 +1,18 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run python prompt_versions.py   (see README.md)
+[project]
+name = "chapter-14-keep-prompts-in-files-and-langsmith"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2",
+    "pyyaml>=6.0.3",
+    "langsmith>=0.7.22",
+    "langchain-core",
+    "python-dotenv",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 18
+Check whether a question is about our products, and turn away the rest
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eighteen. Goal: before searching, check whether the question is about our products at all. Answer the relevant ones, and politely turn away the rest.
+
+[Slide 2: Inputs]
+You need chapter twelve's hybrid collection, and your OpenAI key.
+
+[Slide 3: Outputs]
+A four product question gets answered. A weather question is marked not relevant and gets a polite reply, without any search.
+
+[Slide 4: How the code works]
+Here is how it works. The first node asks the model: is this question about products? It returns yes or no, and a short reply. If yes, the graph continues to chapter seventeen's search. If no, it ends with the reply.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then router dot py.
+
+[Slide 6: Proof it worked]
+You're done when the product question is answered and the weather question is turned away.
+
+[Slide 7: Next]
+Try a borderline question, like the return policy. The router's examples say store policies are not relevant. That's chapter eighteen.

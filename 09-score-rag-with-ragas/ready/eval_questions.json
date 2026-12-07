@@ -1,0 +1,348 @@
+[
+  {
+    "question": "Which product can I use to keep my router or modem cool?",
+    "chunk_ids": [
+      "B0BRJS644Z"
+    ],
+    "answer_example": "The Marame 120mm 5V USB Powered Fan is suitable for cooling routers, modems, receivers, DVRs, and TV boxes.",
+    "reasoning": "The product description explicitly mentions use for routers, modems, and other electronics that need cooling."
+  },
+  {
+    "question": "Do you have kids' headphones with volume control and a microphone?",
+    "chunk_ids": [
+      "B09KQP2H7N"
+    ],
+    "answer_example": "Yes, the yellow kids wireless headphones include volume control, a built-in microphone, and support both wireless and wired use.",
+    "reasoning": "This single product mentions kids headphones, volume control, and a built-in microphone."
+  },
+  {
+    "question": "Is there an aux cable for iPhone that works with a car stereo?",
+    "chunk_ids": [
+      "B0CC4HBS85"
+    ],
+    "answer_example": "Yes, the Veetone Lightning to 3.5mm AUX cable is compatible with iPhones and can play audio on a car stereo.",
+    "reasoning": "The product is specifically an iPhone aux cord and explicitly mentions use with car stereo systems."
+  },
+  {
+    "question": "Can I get a cooling pad for my laptop with multiple fans?",
+    "chunk_ids": [
+      "B099N9F3FP"
+    ],
+    "answer_example": "Yes, the AICHESON laptop cooler pad has 6 cooling fans and is designed for 11 to 15.6 inch laptops.",
+    "reasoning": "The description directly states the number of fans and the laptop size compatibility."
+  },
+  {
+    "question": "Do you sell a portable Bluetooth speaker that is waterproof?",
+    "chunk_ids": [
+      "B0C996WY16"
+    ],
+    "answer_example": "Yes, the Raymate Bluetooth speaker is IPX7 waterproof and offers portable HiFi stereo sound.",
+    "reasoning": "This product combines waterproof protection with portable Bluetooth speaker functionality."
+  },
+  {
+    "question": "Which charger cable works with iPhone 14 and supports fast charging?",
+    "chunk_ids": [
+      "B0BN1CMWCP"
+    ],
+    "answer_example": "The Apple MFi certified iPhone charger cord supports iPhone 14 and offers fast charging and data sync.",
+    "reasoning": "The product explicitly lists iPhone 14 compatibility and fast charging support."
+  },
+  {
+    "question": "Do you have laptop stickers or skins for decorating a notebook?",
+    "chunk_ids": [
+      "B0B5CYWHWV",
+      "B09WCT9S1R"
+    ],
+    "answer_example": "Yes, you have both avocado waterproof stickers for laptops and a universal laptop skin sticker decal for 12 to 15.6 inch laptops.",
+    "reasoning": "Both products are laptop decoration options: one is a sticker pack and the other is a laptop skin decal."
+  },
+  {
+    "question": "Is there a protective case for Anker Soundcore Sport X10?",
+    "chunk_ids": [
+      "B0B76GG8L1"
+    ],
+    "answer_example": "Yes, there is a silicone protective case made specifically for the Anker Soundcore Sport X10, and it includes a carabiner.",
+    "reasoning": "The product title and description specify exact compatibility with Anker Soundcore Sport X10."
+  },
+  {
+    "question": "Do you sell a gadget to extend a network connection through an SFP port to RJ45?",
+    "chunk_ids": [
+      "B09RMJWBSM"
+    ],
+    "answer_example": "Yes, the TP-Link TL-SM331T is a 1000Base-T RJ45 SFP module that converts SFP to Ethernet.",
+    "reasoning": "The description clearly states it is an SFP to RJ45 transceiver module."
+  },
+  {
+    "question": "Which case fits the Fire HD 8 Kids tablet?",
+    "chunk_ids": [
+      "B0BG6TMXDD"
+    ],
+    "answer_example": "The blue shockproof case is designed for the Fire HD 8 and HD 8 Plus Kids tablet, 12th Gen 2022 release.",
+    "reasoning": "The product explicitly says it is designed for the Fire HD 8 Kids tablet models listed."
+  },
+  {
+    "question": "Do you have earbuds with a long battery life and clear phone calls?",
+    "chunk_ids": [
+      "B0BRV544MV"
+    ],
+    "answer_example": "Yes, the Wekily Bluetooth 5.3 earbuds offer up to 40 hours of playtime and include 4-mic clear call support.",
+    "reasoning": "The product highlights both long battery life and microphone-based call clarity."
+  },
+  {
+    "question": "Can I buy a wireless mouse that works with a laptop through USB?",
+    "chunk_ids": [
+      "B0BYD7PGV1"
+    ],
+    "answer_example": "Yes, the seenda wired mouse is a USB computer mouse compatible with laptops and notebooks that have USB ports.",
+    "reasoning": "This product is a USB mouse and the compatibility list includes laptops."
+  },
+  {
+    "question": "Do you have a headband headphone option for sports and workouts?",
+    "chunk_ids": [
+      "B0CFHWF326"
+    ],
+    "answer_example": "Yes, the MUSICOZY Bluetooth 5.3 headband headphones are designed for sports, workouts, running, and calls.",
+    "reasoning": "The description directly positions the product as a sports headband headphone."
+  },
+  {
+    "question": "Is there an AirPods 3 case that supports wireless charging?",
+    "chunk_ids": [
+      "B0828S2KMV"
+    ],
+    "answer_example": "Yes, the Shechane leather case is made for AirPods 3 and supports wireless charging.",
+    "reasoning": "The product is specifically compatible with AirPods 3 and mentions wireless charging support."
+  },
+  {
+    "question": "Do you carry a small AM/FM portable radio?",
+    "chunk_ids": [
+      "B0C8S6BBY9"
+    ],
+    "answer_example": "Yes, the PRUNUS J-166 is a portable AM/FM radio with a back clip and battery operation.",
+    "reasoning": "The product is clearly a portable AM/FM radio and includes portability features."
+  },
+  {
+    "question": "What would be a good charger or cable option for iPhone and iPad devices?",
+    "chunk_ids": [
+      "B0BN1CMWCP",
+      "B0BBVJJRHD",
+      "B0CC4HBS85"
+    ],
+    "answer_example": "You have several options: a 3.3ft iPhone charger cord, a 6ft 3-pack Lightning cable, and a Lightning to 3.5mm AUX cable for audio use.",
+    "reasoning": "These products cover charging and audio cable needs for Apple devices, so they can collectively answer the question."
+  },
+  {
+    "question": "Can you recommend products for improving the audio experience at home?",
+    "chunk_ids": [
+      "B0C996WY16",
+      "B0C4NJPN4Q",
+      "B09KQP2H7N"
+    ],
+    "answer_example": "Yes, you have a waterproof Bluetooth speaker, a vintage record player with external speakers, and kids headphones for personal listening.",
+    "reasoning": "These products all relate to listening to music or audio playback, though in different usage scenarios."
+  },
+  {
+    "question": "Do you have protection accessories for tablets and laptops?",
+    "chunk_ids": [
+      "B0BG6TMXDD",
+      "B09PTX6461",
+      "B0BYRWPV86",
+      "B0B6R7CKVP",
+      "B09XSBZQVS"
+    ],
+    "answer_example": "Yes, there are protective cases for Fire HD 8, iPad Air 4/5, iPad 7/8/9 10.2 inch, MacBook Air 13.6 inch M2, and MacBook Air 13 inch models.",
+    "reasoning": "All of these products are protective covers or cases for tablets and laptops."
+  },
+  {
+    "question": "Which products help with desk setup and ergonomics?",
+    "chunk_ids": [
+      "B099N9F3FP",
+      "B09YHG2Z7G",
+      "B0BZ944K9M"
+    ],
+    "answer_example": "The laptop cooler pad, monitor stand riser, and curved monitor can all improve desk comfort and viewing setup.",
+    "reasoning": "These products are related to workspace ergonomics, cooling, or display arrangement."
+  },
+  {
+    "question": "Do you have any smart home security cameras?",
+    "chunk_ids": [
+      "B0BZ44Y4C6",
+      "B0BB6TFQ22",
+      "B0B8ZMQ53J"
+    ],
+    "answer_example": "Yes, there is a 2K pet camera, a hidden camera clock with motion detection, and an outdoor security camera with 360-degree view.",
+    "reasoning": "All three products are camera-based security devices, suitable for home monitoring."
+  },
+  {
+    "question": "What options do you have for wireless earbuds with noise cancellation?",
+    "chunk_ids": [
+      "B0BRV544MV",
+      "B09TFM1SFQ",
+      "B09X9838WY"
+    ],
+    "answer_example": "You have multiple options, including earbuds with clear calls, active noise cancelling earbuds, and Bluetooth 5.2 earbuds with strong battery life.",
+    "reasoning": "These products are all wireless earbuds, and at least one includes ANC/ENC noise cancellation."
+  },
+  {
+    "question": "Do you sell a TV remote replacement for Roku TVs?",
+    "chunk_ids": [
+      "B0BGPPX7DC"
+    ],
+    "answer_example": "Yes, the RC280 replacement remote is compatible with many Roku TV brands and comes in a 2-pack.",
+    "reasoning": "The product is specifically a replacement remote for Roku TVs."
+  },
+  {
+    "question": "Is there a power strip suitable for cruise travel?",
+    "chunk_ids": [
+      "B0BM9THPDQ"
+    ],
+    "answer_example": "Yes, the foldable non-surge power strip is designed for cruise travel and includes USB-C outlets.",
+    "reasoning": "The product explicitly says it is for cruise travel and highlights travel-friendly design."
+  },
+  {
+    "question": "Do you have a gaming PC that can run modern games smoothly?",
+    "chunk_ids": [
+      "B0BZJP91PF"
+    ],
+    "answer_example": "Yes, the Skytech Shadow gaming PC comes with an Intel Core i5, RTX 3050, and is described as capable of running modern games at 1080p with 60+ FPS.",
+    "reasoning": "The product description clearly presents it as a gaming PC with performance specifications."
+  },
+  {
+    "question": "Which products are good for taking calls on the go?",
+    "chunk_ids": [
+      "B09KQP2H7N",
+      "B0CFHWF326",
+      "B09P4QW5Y2",
+      "B09V2Y1TQB"
+    ],
+    "answer_example": "You have kids headphones with a mic, headband headphones with ENC mic, a smartwatch with call answer/dial support, and another smartwatch with incoming call alerts.",
+    "reasoning": "These products all support communication features such as calling or call alerts."
+  },
+  {
+    "question": "Can I use any of your products as a gift for kids or teens?",
+    "chunk_ids": [
+      "B09KQP2H7N",
+      "B0BBF2VC6X",
+      "B0B5CYWHWV"
+    ],
+    "answer_example": "Yes, the kids headphones, kids earphones with carrying case, and avocado sticker pack could all work as gifts for kids or teens.",
+    "reasoning": "These products are marketed as kid-friendly or gift-worthy items."
+  },
+  {
+    "question": "Do you have a USB-C charging cable for MacBook or Samsung phones?",
+    "chunk_ids": [
+      "B0C9QZS95R"
+    ],
+    "answer_example": "Yes, the INIU USB-C to USB-C cable supports fast charging for devices like Samsung phones, iPad Pro, MacBook, and Steam Deck.",
+    "reasoning": "The product explicitly lists MacBook and Samsung devices in its compatibility."
+  },
+  {
+    "question": "Which product would be best for cleaning a laptop keyboard or camera lens?",
+    "chunk_ids": [
+      "B0C8DBH7ZT",
+      "B09R1S39N5"
+    ],
+    "answer_example": "The electric compressed air duster is ideal for cleaning keyboards, laptops, cameras, and other electronics, and the cleaning pen kit can also help with earphones and camera areas.",
+    "reasoning": "Both products are cleaning tools for electronics, so they can jointly support this question."
+  },
+  {
+    "question": "Do you have a monitor stand that can hold a printer or PC accessories?",
+    "chunk_ids": [
+      "B09YHG2Z7G"
+    ],
+    "answer_example": "Yes, the metal monitor stand riser can hold up to 50 pounds and provides storage space underneath for accessories.",
+    "reasoning": "The product description mentions monitors, laptops, printers, and storage space."
+  },
+  {
+    "question": "What products do you have for iPad cases?",
+    "chunk_ids": [
+      "B09PTX6461",
+      "B0BYRWPV86",
+      "B0BG6TMXDD"
+    ],
+    "answer_example": "You have cases for iPad Air 4/5, iPad 7/8/9 10.2 inch models, and Fire HD 8 tablets.",
+    "reasoning": "These are all tablet protection products, but for different tablet models."
+  },
+  {
+    "question": "Can you tell me which products support Apple MFi certification?",
+    "chunk_ids": [
+      "B0CC4HBS85",
+      "B0BN1CMWCP",
+      "B0CH8DRD6K"
+    ],
+    "answer_example": "Yes, the Lightning AUX cable, iPhone charging cable, and the wired iPhone headphones all mention Apple MFi certification.",
+    "reasoning": "Each of these products explicitly states MFi certification in the description."
+  },
+  {
+    "question": "Do you have a record player with Bluetooth support?",
+    "chunk_ids": [
+      "B0C4NJPN4Q"
+    ],
+    "answer_example": "Yes, the LP&No.1 record player includes Bluetooth playback and external speakers.",
+    "reasoning": "The product description clearly states Bluetooth playback support."
+  },
+  {
+    "question": "Is there a product that can protect an AirPods case from scratches and drops?",
+    "chunk_ids": [
+      "B0828S2KMV"
+    ],
+    "answer_example": "Yes, the Shechane leather AirPods 3 case provides full-body protection against scratches, drops, dust, and moisture.",
+    "reasoning": "The product specifically describes protection for AirPods 3."
+  },
+  {
+    "question": "What is the best product for emergency radio use outdoors?",
+    "chunk_ids": [
+      "B0C8S6BBY9"
+    ],
+    "answer_example": "The PRUNUS J-166 portable radio is battery-operated, compact, and suitable for indoor and outdoor emergency use.",
+    "reasoning": "The product is explicitly marketed for outdoor and emergency radio use."
+  },
+  {
+    "question": "Can I use your smartwatches with both Android and iPhone?",
+    "chunk_ids": [
+      "B09P4QW5Y2",
+      "B09V2Y1TQB"
+    ],
+    "answer_example": "Yes, both smartwatches are compatible with Android and iOS phones.",
+    "reasoning": "Both smartwatch descriptions explicitly mention Android and iOS compatibility."
+  },
+  {
+    "question": "What products do you have for watching videos or streaming?",
+    "chunk_ids": [
+      "B0BG6TMXDD",
+      "B09QGRRY7G",
+      "B0BZ944K9M"
+    ],
+    "answer_example": "You have a tablet case with a kickstand, a ring light kit for filming, and a curved monitor for a better viewing experience.",
+    "reasoning": "These products support media viewing, video creation, or streaming-related setups."
+  },
+  {
+    "question": "Do you sell a product that is not described clearly enough to know its use?",
+    "chunk_ids": [],
+    "answer_example": "I\u2019m sorry, I can\u2019t determine that from the available product descriptions.",
+    "reasoning": "No product description in the provided list is ambiguous enough to answer this as stated, so it cannot be grounded reliably."
+  },
+  {
+    "question": "Which of your products is the cheapest?",
+    "chunk_ids": [],
+    "answer_example": "I can\u2019t determine which product is cheapest because the provided descriptions do not include prices.",
+    "reasoning": "The available text does not contain pricing information for any product."
+  },
+  {
+    "question": "Do you have any products that are currently out of stock?",
+    "chunk_ids": [],
+    "answer_example": "I can\u2019t tell which products are out of stock from the provided information.",
+    "reasoning": "Stock status is not included in the product descriptions."
+  },
+  {
+    "question": "Can you compare the battery life of all wireless audio products and tell me which lasts longest?",
+    "chunk_ids": [],
+    "answer_example": "I can\u2019t reliably compare all battery lives across every wireless audio product because the descriptions do not give a complete, standardized set of battery details for all of them.",
+    "reasoning": "While some products mention battery life, the context is incomplete for a full comparison across all wireless audio items."
+  },
+  {
+    "question": "Do any of these products come in red?",
+    "chunk_ids": [],
+    "answer_example": "I can\u2019t answer that confidently for all products because color availability is not consistently listed across the catalog.",
+    "reasoning": "Color information is missing or inconsistent across the provided descriptions."
+  }
+]

@@ -1,0 +1,15 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run python human_feedback.py   (see README.md)
+[project]
+name = "chapter-25-send-feedback-to-langsmith"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "langsmith>=0.7.22",
+    "python-dotenv",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false

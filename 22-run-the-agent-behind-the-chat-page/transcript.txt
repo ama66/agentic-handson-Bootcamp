@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 22
+Run the shopping agent behind the chat page
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty two. Goal: put week three's agent into the app. The A P I now runs a LangGraph agent, and the chat page talks to it.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, chapter twelve's hybrid collection, and your keys.
+
+[Slide 3: Outputs]
+The A P I's agent endpoint answers multi product questions, with the products in the sidebar, and turns away off-topic ones. LangSmith shows every step.
+
+[Slide 4: How the code works]
+Here is how it works. The chat page posts to the agent endpoint. The graph runs the router, then the agent and its search tool in a loop. The wrapper then looks up a picture and price for each product the answer used.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, start the services, and ask the agent, directly and from the chat page.
+
+[Slide 6: Proof it worked]
+You're done when the agent answers the product question with its products, and turns away the weather.
+
+[Slide 7: Next]
+Ask a follow up question. The agent doesn't remember the first one. Fixing that is week four. That's chapter twenty two.

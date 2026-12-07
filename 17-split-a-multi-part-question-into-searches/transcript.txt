@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 17
+Split a question that asks for several products into separate searches
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter seventeen. Goal: when a question asks for several products at once, split it into separate searches, run them in parallel, and answer from all the results.
+
+[Slide 2: Inputs]
+You need chapter twelve's hybrid collection in Qdrant, and your OpenAI key.
+
+[Slide 3: Outputs]
+First you see that searching the whole question finds mostly tablets. Then the model splits it into three searches, and the answer has a section for each product.
+
+[Slide 4: How the code works]
+Here is how it works. The expansion node asks the model to rewrite the question into separate statements, one per product. Send starts one retriever node per statement, all in parallel. Their results are added up in the state, and the aggregator writes one answer from all of them.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if you skipped chapter twelve, then query rewriting dot py.
+
+[Slide 6: Proof it worked]
+You're done when the question is split into separate searches and the answer covers every product asked for.
+
+[Slide 7: Next]
+Try asking for five things at once. That's chapter seventeen.

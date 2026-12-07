@@ -2,23 +2,26 @@ Agentic Bootcamp Coding Gym - Course preview
 
 Video narration (raw text)
 
-[Slide 1: Title]
+[Slide 1: 01_title]
 Welcome to the Agentic Bootcamp Coding Gym. By the end of this course, you will have built and run an AI shopping assistant, one piece at a time, on your own computer.
 
-[Slide 2: The course goal]
+[Slide 2: 02_objective]
 The goal is simple. You run every piece of the bootcamp code yourself. Each chapter has one goal, and that goal is its title. The videos are short. They tell you the goal, what you need, and what you get. There is no theory. You run the code and you see the result.
 
-[Slide 3: By the end, you will have]
+[Slide 3: 08_map]
+There are forty eight chapters, and together they cover every piece of the bootcamp's code, week by week. Week one builds the data, the search, the RAG pipeline and its evals. Week two improves retrieval and prompts. Week three moves to LangGraph agents and tool calling. Week four adds memory, a reviews tool, M C P servers and streaming. Week five adds a shopping cart, warehouse stock, and a coordinator over several agents. Week six covers model fallback, Google's agent kit, agent to agent calls, and prompt caching. And week seven adds human approval, evals of the agent's decisions, a C I gate, and Qdrant Cloud. Where the bootcamp's code broke, it's fixed, and each chapter's read me says what changed.
+
+[Slide 4: 03_end1]
 Here is what you will have by the end. A catalog of one thousand Amazon products that you can search by meaning and by keyword. An assistant that answers questions using only real products. Scores that show if its answers are right. And helpers that read reviews, fill a shopping cart, and reserve stock in a warehouse.
 
-[Slide 4: By the end, you will also have]
+[Slide 5: 04_end2]
 You will also have a coordinator that sends each request to the right helper. The assistant will ask for your OK before it puts anything in the cart. It will run as an API, with a chat web page. And a check on GitHub will block any change that makes it worse.
 
-[Slide 5: How every chapter works]
+[Slide 6: 05_how]
 Every chapter works the same way. First, the goal. Then the inputs, what you need before you start. Then you copy the commands into your terminal and run them. Last, the outputs, and the proof that it worked. Each chapter also has its slides, and the narration as text.
 
-[Slide 6: Skip any chapter]
+[Slide 7: 06_skip]
 You can skip any chapter. Every chapter comes with its inputs ready-made, and one catch-up command loads them. You never have to run the earlier chapters first.
 
-[Slide 7: What you need]
-What you need: Docker Desktop, uv, and your API keys for OpenAI, LangSmith, and Groq. Start with chapter zero, where you start the two databases.
+[Slide 8: 07_need]
+What you need: Docker Desktop and uv, and API keys in the course dot env file. OpenAI and LangSmith for almost everything, Groq and Google for a few chapters, Cohere for reranking, and optionally a Qdrant Cloud cluster. Start with chapter zero, where you start the two databases.

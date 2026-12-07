@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 33
+Check stock across warehouses, and reserve items in one transaction
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty three. Goal: two warehouse tools. One checks which warehouses can fill an order. The other reserves the items, all or nothing.
+
+[Slide 2: Inputs]
+You only need chapter zero's Postgres with the stock table.
+
+[Slide 3: Outputs]
+You get an availability report, and a reservation result.
+
+[Slide 4: How the code works]
+Here is how it works. The check tool sums what's available in each warehouse, and says which can fill the order fully or partly. The reserve tool locks the rows, checks again, and reserves every item in one transaction. If any item fails, nothing is reserved.
+
+[Slide 5: How to run it]
+Run uv sync, then warehouse tools dot py.
+
+[Slide 6: Proof it worked]
+You're done when the check lists warehouses and the reservation succeeds.
+
+[Slide 7: Next]
+Run it a few times and watch the available stock go down. That's chapter thirty three.

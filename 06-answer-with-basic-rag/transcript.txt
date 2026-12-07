@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 06
+Answer a shopping question using only the products in Qdrant (a basic RAG pipeline)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter six. Goal: answer a shopping question using only the products in Qdrant. This is a basic RAG pipeline.
+
+[Slide 2: Inputs]
+You need Qdrant running with chapter five's fifty products. If you skipped it, the catch up script loads them for you. And your OpenAI key.
+
+[Slide 3: Outputs]
+You get the ten products closest to your question, and an answer written only from those products.
+
+[Slide 4: How the code works]
+Here is how it works. Your question becomes an embedding, and Qdrant returns the ten closest products. That's retrieve. The products, some rules, and your question are put together into one prompt. That's augment. Then the model writes the answer from that prompt. That's generate.
+
+[Slide 5: How to run it]
+In the chapter folder, run uv sync. If you skipped chapter five, run catch up. Then run rag pipeline dot py, and try your own questions.
+
+[Slide 6: Proof it worked]
+You're done when you see the products found, and an answer that only talks about those products.
+
+[Slide 7: Next]
+Try asking for something that isn't in the fifty products. The answer should say it isn't available. That's chapter six.

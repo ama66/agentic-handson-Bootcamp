@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 31
+Let a coordinator agent plan the work and hand tasks to the worker agents
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty one. Goal: replace the router with a coordinator agent, which writes a plan and hands each step to the right worker, in order.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, the memory tables, and your OpenAI key. Each has a catch up script if you skipped its chapter.
+
+[Slide 3: Outputs]
+One request needs both agents: find products, read reviews, and add the best to the cart. You see the answer and the coordinator's plan.
+
+[Slide 4: How the code works]
+Here is how it works. The coordinator reads the request and writes a plan: a list of steps, each naming a worker agent and its task. It hands out the next step, the worker does it with its tools, and control comes back to the coordinator, until the plan is done.
+
+[Slide 5: How to run it]
+Run uv sync, the catch ups you need, then coordinator agent dot py.
+
+[Slide 6: Proof it worked]
+You're done when the plan names both agents, in order, and the cart is updated.
+
+[Slide 7: Next]
+That's chapter thirty one: one request, planned and split between agents.

@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 45
+Fail a check when the agent's eval score drops below a threshold (CI quality gate)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty five. Goal: turn the eval into a gate. If the average score is below a threshold, fail, so a pull request can't be merged.
+
+[Slide 2: Inputs]
+You need your keys and chapter forty four's dataset.
+
+[Slide 3: Outputs]
+You get a success line, or a failure, and the workflow file that runs it on every pull request.
+
+[Slide 4: How the code works]
+Here is how it works. The script runs the coordinator eval, then asks LangSmith for the experiment's averages, waiting until they're ready. If the average is below the threshold, it raises an error. In GitHub Actions, that error fails the check and blocks the merge.
+
+[Slide 5: How to run it]
+Run uv sync, then ci quality gate dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see success or failure against the threshold. In our local scoring the coordinator got point seven five.
+
+[Slide 7: Next]
+That's chapter forty five.

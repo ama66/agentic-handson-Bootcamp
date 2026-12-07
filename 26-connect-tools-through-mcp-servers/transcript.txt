@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 26
+Serve the search tools from MCP servers, and let the agent use them
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty six. Goal: move the two search tools into M C P servers, and let the agent use them over the network.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, the hybrid and reviews collections, and your OpenAI key.
+
+[Slide 3: Outputs]
+You get two M C P servers, the list of their tools, a direct tool call, and the agent answering with tools it got over M C P.
+
+[Slide 4: How the code works]
+Here is how it works. Each search tool runs in its own small server that speaks M C P. A client can ask a server which tools it has, and call them. LangChain's M C P client turns those tools into normal LangChain tools, so the agent graph uses them like before.
+
+[Slide 5: How to run it]
+Run uv sync, start the two servers with docker compose, then mcp client dot py.
+
+[Slide 6: Proof it worked]
+You're done when the client lists both tools and the agent answers using them.
+
+[Slide 7: Next]
+The tools now live in their own servers. Any M C P client can use them, not just our agent. That's chapter twenty six.

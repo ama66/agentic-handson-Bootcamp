@@ -1,0 +1,18 @@
+# Set up this chapter's Python environment:  uv sync
+# Then run the chapter with:  uv run python make_eval_set.py   (see README.md)
+[project]
+name = "chapter-08-build-an-eval-question-set-in-langsmith"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=2.15.0",
+    "qdrant-client>=1.17.1",
+    "langsmith>=0.7.22",
+    "pandas",
+    "python-dotenv",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false

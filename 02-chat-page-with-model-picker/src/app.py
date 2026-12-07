@@ -24,7 +24,8 @@ def run_llm(provider, model_name, messages, max_tokens=500):
         return client.chat.completions.create(
             model=model_name,
             messages=messages,
-            max_completion_tokens=max_tokens
+            max_completion_tokens=max_tokens,
+            reasoning_effort="low"
         ).choices[0].message.content
     else:
         return client.chat.completions.create(
@@ -43,7 +44,7 @@ with st.sidebar:
     if provider == "OpenAI":
         model_name = st.selectbox("Model", ["gpt-5-nano", "gpt-5-mini"])
     elif provider == "Groq":
-        model_name = st.selectbox("Model", ["llama-3.3-70b-versatile"])
+        model_name = st.selectbox("Model", ["openai/gpt-oss-120b"])
     else:
         model_name = st.selectbox("Model", ["gemini-3.5-flash-lite"])
 

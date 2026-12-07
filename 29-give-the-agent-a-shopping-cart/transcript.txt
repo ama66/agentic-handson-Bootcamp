@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 29
+Build three shopping-cart tools on Postgres: add, list, remove
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty nine. Goal: build three tools that change data: add to a shopping cart, list it, and remove from it, in Postgres.
+
+[Slide 2: Inputs]
+You need chapter zero's Postgres, and chapter twelve's hybrid collection for prices and pictures.
+
+[Slide 3: Outputs]
+You add two products, add one again so its quantity goes up, list the cart, and remove an item.
+
+[Slide 4: How the code works]
+Here is how it works. To add, the tool looks up each product's price and picture in Qdrant, then inserts a row in Postgres, or adds to the quantity if it's already there. The other two tools read the cart and delete a row. Each has a docstring, so an agent can use them.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then shopping cart tools dot py.
+
+[Slide 6: Proof it worked]
+You're done when items are added, listed and removed.
+
+[Slide 7: Next]
+These are the first tools that change data, not just read it. That's chapter twenty nine.

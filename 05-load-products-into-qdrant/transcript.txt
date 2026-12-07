@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 05
+Load 50 Amazon products into Qdrant and find them by meaning
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter five. Goal: load fifty Amazon products into Qdrant, and find them by meaning, not by exact words.
+
+[Slide 2: Inputs]
+You need Qdrant running from chapter zero, the product file from chapter four, and your OpenAI key. You can skip the OpenAI calls with the ready option.
+
+[Slide 3: Outputs]
+You get a Qdrant collection called Amazon items collection zero one, with fifty products and their embeddings. And the five products closest in meaning to a question.
+
+[Slide 4: How the code works]
+Here is how it works. The script reads the products and builds one description from each title and its features. It takes fifty at random, turns each description into an embedding with OpenAI, and saves them in Qdrant. Then it turns a question into an embedding too, and asks Qdrant for the five closest products.
+
+[Slide 5: How to run it]
+In the chapter folder, run uv sync, then load products dot py.
+
+[Slide 6: Proof it worked]
+You're done when the record player comes up first for a question about vinyls. Notice the question never says record player. That's search by meaning.
+
+[Slide 7: Next]
+You can run it again any time. It starts the collection fresh. That's chapter five.

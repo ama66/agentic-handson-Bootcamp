@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 09
+Score the RAG pipeline on the test questions with RAGAS
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter nine. Goal: run the RAG pipeline on every test question and score it with four RAGAS metrics, in LangSmith.
+
+[Slide 2: Inputs]
+You need Qdrant with the fifty products, chapter eight's dataset in LangSmith, and your keys. Skipped chapter eight? Upload the ready-made questions first.
+
+[Slide 3: Outputs]
+You get an experiment in LangSmith with four scores for every question, and their averages. With the local option, you see the scores right in your terminal.
+
+[Slide 4: How the code works]
+Here is how it works. LangSmith takes each question from the dataset and runs the pipeline on it. Then four scorers grade the result. Two just compare product I Ds with the answer key. Two ask a judge model whether the answer sticks to the products, and whether it answers the question.
+
+[Slide 5: How to run it]
+Run uv sync. If you skipped chapter eight, upload the ready questions. Try the local option first for a quick look, then the full run.
+
+[Slide 6: Proof it worked]
+You're done when you see the four scores. Precision is point two: we return five products and only one is right. Recall is one: the right one was always found. That gap is what later chapters work on.
+
+[Slide 7: Next]
+In LangSmith, sort the experiment by faithfulness and read the worst answers. That's where the pipeline goes wrong. That's chapter nine, and the end of week one.

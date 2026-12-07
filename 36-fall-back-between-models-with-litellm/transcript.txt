@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 36
+Call several model providers through one interface, and fall back when one fails (LiteLLM)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty six. Goal: call models from different providers through one interface, LiteLLM, and when one model fails, fall back to the next.
+
+[Slide 2: Inputs]
+You need your OpenAI and Groq keys.
+
+[Slide 3: Outputs]
+The same question goes to OpenAI and to Groq. Then the coordinator tries a list of models, falling back when one fails.
+
+[Slide 4: How the code works]
+Here is how it works. LiteLLM gives one completion function for many providers. You name the model with its provider, like groq slash model. The coordinator gets a list of models and tries them in order. If a call fails, it prints the error and tries the next.
+
+[Slide 5: How to run it]
+Run uv sync, then litellm router dot py.
+
+[Slide 6: Proof it worked]
+You're done when both providers answer, and the fallback list still gives an answer when the first model fails.
+
+[Slide 7: Next]
+Try a wrong model name first in the list and watch the fallback. That's chapter thirty six.

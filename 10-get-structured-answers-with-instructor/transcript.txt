@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 10
+Get answers back as Python objects with the fields you choose (Instructor)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter ten. Goal: get the model's answer back as a Python object with fields you choose, instead of free text. The tool is called Instructor.
+
+[Slide 2: Inputs]
+You need your OpenAI key. The last step also uses Qdrant with the fifty products.
+
+[Slide 3: Outputs]
+You get the same question answered four ways: as free text, as an answer object, as an object with an answer and a reasoning, and finally the RAG pipeline returning an object.
+
+[Slide 4: How the code works]
+Here is how it works. You write a small Pydantic class listing the fields you want. Instructor sends it to the model along with the question, and turns the reply into that class. Add a field, and the model fills it too. Then the same trick goes into the RAG pipeline.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if you need to, then structured outputs dot py.
+
+[Slide 6: Proof it worked]
+You're done when step two prints an Answer object, not a string, and step three fills both fields.
+
+[Slide 7: Next]
+Try adding a field of your own, like a confidence number, and run it again. The model fills it. That's chapter ten.

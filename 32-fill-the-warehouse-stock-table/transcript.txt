@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 32
+Make stock for every product in six warehouses, and write it to Postgres
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty two. Goal: make up stock for every product in six warehouses, and write it to Postgres, so a warehouse agent has something to check and reserve.
+
+[Slide 2: Inputs]
+You need chapter zero's Postgres and chapter twelve's hybrid collection.
+
+[Slide 3: Outputs]
+You get about four thousand four hundred stock rows across six warehouses, in a fresh inventory table.
+
+[Slide 4: How the code works]
+Here is how it works. The script gets all product I Ds from Qdrant. For each warehouse and product, there's a seventy five percent chance it's in stock, with a random amount. Then it writes all rows to Postgres in batches.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then warehouse database dot py.
+
+[Slide 6: Proof it worked]
+You're done when about four thousand four hundred rows are inserted. The exact number changes each run.
+
+[Slide 7: Next]
+That's chapter thirty two.

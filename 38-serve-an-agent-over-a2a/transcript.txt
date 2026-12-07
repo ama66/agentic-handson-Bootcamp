@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 38
+Run the warehouse agent as an A2A server, and talk to it from a client
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty eight. Goal: run the warehouse agent as a server that speaks A2A, the agent to agent protocol, and talk to it from a client.
+
+[Slide 2: Inputs]
+You need chapter zero's Postgres and your OpenAI key.
+
+[Slide 3: Outputs]
+You get a server with an agent card, and a client that sends it messages.
+
+[Slide 4: How the code works]
+Here is how it works. The server publishes an agent card that says who the agent is and what skills it has. A client reads the card, then sends messages. On the server, the ADK agent runs its tools and the reply goes back.
+
+[Slide 5: How to run it]
+Run uv sync, start the server, then the client in a second terminal.
+
+[Slide 6: Proof it worked]
+You're done when the client gets the agent's reply through A2A.
+
+[Slide 7: Next]
+That's chapter thirty eight.

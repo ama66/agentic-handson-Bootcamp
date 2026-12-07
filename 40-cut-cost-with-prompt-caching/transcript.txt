@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 40
+Order prompts so OpenAI caches their shared start, and see the savings
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty. Goal: see when OpenAI reuses, or caches, the start of a prompt, and how much that saves.
+
+[Slide 2: Inputs]
+You only need your OpenAI key.
+
+[Slide 3: Outputs]
+Five experiments, each showing input, output and cached tokens, and the cost.
+
+[Slide 4: How the code works]
+Here is how it works. OpenAI caches the start of a prompt over a thousand tokens. If two prompts start the same way, the second one reuses it at a quarter of the price. So put the long shared text first, and the part that changes last.
+
+[Slide 5: How to run it]
+Run uv sync, then prompt caching dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see cached tokens only where the shared text comes first.
+
+[Slide 7: Next]
+That's chapter forty.

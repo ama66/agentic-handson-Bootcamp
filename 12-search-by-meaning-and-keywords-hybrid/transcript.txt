@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 12
+Search the products by meaning and by keywords at once (hybrid search)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twelve. Goal: put all thousand products into a Qdrant collection that can search by meaning and by keywords at the same time, and compare the results.
+
+[Slide 2: Inputs]
+You need Qdrant running, the product file, and your OpenAI key to embed the thousand products. It costs about a cent. Or use the ready option.
+
+[Slide 3: Outputs]
+You get a new collection with all thousand products. Each product has two vectors: one for meaning and one for keywords. Then you see the top results for a tablet question, searched three ways.
+
+[Slide 4: How the code works]
+Here is how it works. Each product gets a meaning vector from OpenAI, and a keyword vector that Qdrant builds itself with BM25. A search asks for the top twenty by meaning and the top twenty by keywords, then merges the two lists with R R F, which rewards products ranked high in either list. The weighted version counts meaning three times as much.
+
+[Slide 5: How to run it]
+Run uv sync, then hybrid search dot py. Then try your own searches.
+
+[Slide 6: Proof it worked]
+You're done when you see the three lists. Notice the tripod stand in the meaning-only list: it's about tablets, but it isn't one. Compare where it lands in the hybrid lists.
+
+[Slide 7: Next]
+Try a search with a brand or a model number. That's where keyword search helps most. That's chapter twelve.

@@ -35,7 +35,8 @@ def run_llm(provider, model_name, messages, max_tokens=500):
         return client.chat.completions.create(
             model=model_name,
             messages=messages,
-            max_completion_tokens=max_tokens
+            max_completion_tokens=max_tokens,
+            reasoning_effort="low"
         ).choices[0].message.content
     else:
         return client.chat.completions.create(

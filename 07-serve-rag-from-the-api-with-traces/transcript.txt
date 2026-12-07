@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 07
+Serve the RAG pipeline from an API, and watch every step in LangSmith
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter seven. Goal: put the RAG pipeline behind an A P I, so the chat page can use it, and watch every step of every answer in LangSmith.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases running, and the fifty products in Qdrant. If you skipped chapter five, the catch up script loads them. And your OpenAI and LangSmith keys.
+
+[Slide 3: Outputs]
+You get an A P I with a rag endpoint, a chat page that answers from the products, and in LangSmith, one trace per question showing every step inside it.
+
+[Slide 4: How the code works]
+Here is how it works. The chat page sends your question to the A P I. The A P I runs the same pipeline as chapter six: embed, retrieve the five closest products, build the prompt, and generate. Each step is marked traceable, so LangSmith records what went in, what came out, and how long it took.
+
+[Slide 5: How to run it]
+Run uv sync, and catch up if you skipped chapter five. Start the two services with docker compose. Ask the A P I directly, then from the chat page. Then open LangSmith and click the newest rag pipeline trace.
+
+[Slide 6: Proof it worked]
+You're done when the A P I answers from the products, and LangSmith shows a rag pipeline trace with the steps inside it.
+
+[Slide 7: Next]
+In the trace, click generate answer. You see the exact prompt the model received, products and all. That's chapter seven.

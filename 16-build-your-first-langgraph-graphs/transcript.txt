@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 16
+Build LangGraph graphs, from one node to an agent that loops through a tool
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter sixteen. Goal: build four small LangGraph graphs, from a single node up to an agent that calls a tool and loops back.
+
+[Slide 2: Inputs]
+You only need your OpenAI key. No databases.
+
+[Slide 3: Outputs]
+You get four graphs, each run once with its final state printed: one node, a router, an agent with a tool, and an agent that loops back after the tool.
+
+[Slide 4: How the code works]
+Here is how it works. A graph has a state, which is the data passed along, nodes, which are functions that update the state, and edges, which say what runs next. A router is a function that picks the next node. The agent node asks the model for tool calls, the tool node runs them, and the last graph loops back so the agent sees the results.
+
+[Slide 5: How to run it]
+Run uv sync, then langgraph intro dot py.
+
+[Slide 6: Proof it worked]
+You're done when each graph prints its final state, and the agent graphs show a tool call and the tool's result.
+
+[Slide 7: Next]
+Run it again and the router may pick a different vibe. That's chapter sixteen.

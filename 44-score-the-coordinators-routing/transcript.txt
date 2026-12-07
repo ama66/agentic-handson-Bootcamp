@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 44
+Score the coordinator's routing decisions on a test set in LangSmith
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty four. Goal: test the coordinator's decisions. Twelve questions, each with the agent it should hand to first, scored in LangSmith.
+
+[Slide 2: Inputs]
+You need your OpenAI and LangSmith keys.
+
+[Slide 3: Outputs]
+You get a dataset of twelve questions in LangSmith, and an experiment with a score for each and the average.
+
+[Slide 4: How the code works]
+Here is how it works. Each test question has the expected first step: which agent, or answer directly. LangSmith runs the coordinator once per question, and the evaluator checks the agent and the final answer flag match.
+
+[Slide 5: How to run it]
+Run uv sync, then coordinator evaluation dot py.
+
+[Slide 6: Proof it worked]
+You're done when the experiment shows a score per question. Read the misses: they tell you what the prompt needs.
+
+[Slide 7: Next]
+That's chapter forty four.

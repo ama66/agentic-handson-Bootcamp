@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 35
+Run the multi-agent shop in the app: answers, cart and stock
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty five. Goal: put week five into the app. The chat page talks to the coordinator and its three agents, and shows your cart.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, the collections and memory tables, and your keys.
+
+[Slide 3: Outputs]
+The chat page answers, adds to your cart and reserves stock, with a shopping cart tab in the sidebar.
+
+[Slide 4: How the code works]
+Here is how it works. The A P I runs chapter thirty four's coordinator graph with memory, and streams the result. The final event carries the answer, the products used, and your shopping cart, which the page shows in two sidebar tabs.
+
+[Slide 5: How to run it]
+Run uv sync, the catch ups you need, start the services, and shop.
+
+[Slide 6: Proof it worked]
+You're done when the answer comes back and the cart tab shows what was added.
+
+[Slide 7: Next]
+That's chapter thirty five, and the end of week five.

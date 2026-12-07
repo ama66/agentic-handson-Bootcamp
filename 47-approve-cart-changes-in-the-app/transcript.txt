@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 47
+Approve or reject the agent's cart changes in the app, and gate merges on evals
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter forty seven. Goal: put week seven into the app. When the agent wants to add to your cart, the chat page asks you first. And the app carries the C I eval gate.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, the collections and memory tables, and your keys.
+
+[Slide 3: Outputs]
+Asking to add to the cart opens an approve or reject dialog. And make runs the C I gate locally.
+
+[Slide 4: How the code works]
+Here is how it works. When the graph hits the review node, the stream sends an interrupt event with the items. The page opens a dialog. Your decision goes to the H I T L endpoint, which resumes the same thread.
+
+[Slide 5: How to run it]
+Run uv sync, start the services, and ask to add something to your cart.
+
+[Slide 6: Proof it worked]
+You're done when the dialog appears and approving adds the item.
+
+[Slide 7: Next]
+That's chapter forty seven, and the end of the bootcamp. Well done.

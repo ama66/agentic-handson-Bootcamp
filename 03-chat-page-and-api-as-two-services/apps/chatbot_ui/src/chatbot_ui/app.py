@@ -44,7 +44,7 @@ with st.sidebar:
     if provider == "OpenAI":
         model_name = st.selectbox("Model", ["gpt-5-nano", "gpt-5-mini"])
     elif provider == "Groq":
-        model_name = st.selectbox("Model", ["llama-3.3-70b-versatile"])
+        model_name = st.selectbox("Model", ["openai/gpt-oss-120b"])
     else:
         model_name = st.selectbox("Model", ["gemini-3.5-flash-lite"])
 

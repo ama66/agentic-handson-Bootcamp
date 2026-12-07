@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 11
+Answer a question and list the products the answer used
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eleven. Goal: answer a shopping question, and get back a list of exactly which products the answer used, so an app can show them.
+
+[Slide 2: Inputs]
+You need Qdrant with the fifty products, and your OpenAI key.
+
+[Slide 3: Outputs]
+You get the answer, and a list of references: the I D and a short description of each product it used. It runs twice, asking for five and then ten products, so you can compare how many were found and how many were used.
+
+[Slide 4: How the code works]
+Here is how it works. The pipeline is chapter six's, but the answer is an object with two fields: the answer text, and a list of references. Each reference is a product I D and a short description, filled in by the model.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if you need to, then rag with references dot py. Try your own questions.
+
+[Slide 6: Proof it worked]
+You're done when each answer comes with its references. With ten products found, the answer used only six. The model picked the ones that fit.
+
+[Slide 7: Next]
+Ask about something that isn't in stock. The references list should come back empty. That's chapter eleven.

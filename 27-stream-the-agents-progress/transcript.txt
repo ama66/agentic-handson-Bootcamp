@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 27
+Show the agent's progress step by step while it works (streaming)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty seven. Goal: show what the agent is doing while it works, step by step, instead of waiting for the final answer.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, and your OpenAI key.
+
+[Slide 3: Outputs]
+You see the raw stream of node updates, the more detailed debug stream, and finally short progress messages made from it.
+
+[Slide 4: How the code works]
+Here is how it works. Instead of invoke, the graph is run with stream. It yields an event whenever a node starts or finishes. A small function turns the interesting ones into short messages, like planning, or looking for items, which a chat page can show right away.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then streaming state dot py.
+
+[Slide 6: Proof it worked]
+You're done when the progress messages print one by one as the agent works.
+
+[Slide 7: Next]
+Those progress messages are what the chat page shows while it waits. That's chapter twenty seven.

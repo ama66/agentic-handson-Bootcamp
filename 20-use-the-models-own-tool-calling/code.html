@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 20 code</title><style>
+:root{--bg:#0f1115;--panel:#161922;--panel2:#1d2130;--line:#2a2f3f;--text:#e6e8ee;--muted:#9aa2b5;--acc:#7c9cff;--ok:#4cc38a;--amber:#e3b341}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 26px 60px}
+.kick{color:var(--acc);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+h1{font-size:26px;line-height:1.25;margin:6px 0 4px}
+.goal{background:#18213a;border:1px solid #2c3a66;border-radius:12px;padding:14px 18px;margin:14px 0 18px}
+.goal b{color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.06em;display:block;margin-bottom:4px}
+.goal .g{font-size:18px;font-weight:600}.goal .t{color:var(--muted);font-size:13px;margin-top:6px}
+video{width:100%;border-radius:12px;background:#000;display:block;margin:4px 0 22px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 8px;font-size:16px}.card.in h3{color:var(--amber)}.card.out h3{color:var(--ok)}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.card li.sub{list-style:none;margin-left:-18px}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:13px ui-monospace,Consolas,monospace}
+a{color:var(--acc)}
+.step{margin:12px 0}.step .lbl{color:#cfd3de;margin-bottom:6px}.step .lbl span{color:var(--acc);font-weight:700;margin-right:6px}
+pre{position:relative;background:#0b0d12;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;overflow:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;color:#e6e6e6}
+pre.out{color:#7bd88f}
+.copy{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+.copy:hover{border-color:var(--acc)}
+.note{color:var(--muted);font-size:13px;margin-top:6px}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top}td:first-child{white-space:nowrap;font:13px ui-monospace,Consolas,monospace;color:#cfd3de}
+.catch{background:#1b2a22;border:1px solid #2d5240;border-radius:12px;padding:12px 16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+body.split{display:flex;height:100vh;overflow:hidden}
+body.split .left{flex:1;overflow:auto;min-width:0}
+.term{width:44%;min-width:340px;border-left:1px solid var(--line);background:#0b0d12;display:flex;flex-direction:column}
+.term .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.term .bar b{color:var(--text)}.term .bar .sp{flex:1}
+.term .bar button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer}
+#xt{flex:1;padding:6px 4px 4px 8px;min-height:0}
+.term .off{padding:22px;color:#cfd3de;line-height:1.6}.term .off ol{padding-left:20px}.term .off a.big{display:inline-block;margin-top:10px;background:#263052;border:1px solid var(--acc);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+body.noterm .term{display:none}
+.showterm{position:fixed;right:12px;top:10px;display:none;background:#263052;border:1px solid var(--acc);color:#fff;border-radius:8px;padding:6px 12px;font:13px system-ui;cursor:pointer;z-index:5}
+body.noterm .showterm{display:block}
+.run{position:absolute;top:8px;right:70px;background:#1d3a2c;color:#fff;border:1px solid var(--ok);border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;display:none}
+body.live .run{display:block}
+.ovb{background:#263052;border:1px solid var(--acc);color:#fff;border-radius:6px;padding:2px 10px;font:12px system-ui;cursor:pointer;white-space:nowrap}
+.ovm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20}
+.ovm.on{display:flex}.ovbox{width:min(1100px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ovh{display:flex;align-items:center;padding:8px 12px;gap:10px}.ovh b{flex:1;font:14px ui-monospace,Consolas,monospace}
+.ovh button{background:#0F7B6C;color:#fff;border:0;border-radius:50%;width:32px;height:32px;padding:0;font:700 16px/32px system-ui;cursor:pointer}
+.ovh button:hover{background:#13957f}
+.ovh{padding:10px 14px}
+#ovv{width:100%;display:block;background:#000;max-height:calc(92vh - 70px);object-fit:contain}
+.ovbox{max-height:92vh;display:flex;flex-direction:column}
+.step .lbl span{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:12px;margin-right:8px;cursor:pointer}
+.step.done .lbl span{background:var(--ok);border-color:var(--ok);color:#0b0d12}
+.step.done .lbl{color:var(--muted)}
+.step.done pre{border-color:#2d5240}
+.reset{color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;margin-left:10px;font-weight:400;text-transform:none;letter-spacing:0}
+
+a.big{display:inline-block;margin:10px 0 6px;background:#263052;border:1px solid var(--acc);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}</style></head><body><div class="wrap">
+<div class="kick">Agentic Bootcamp Coding Gym · Chapter 20 · Code</div><h1>The code</h1>
+<video src="code-overview.mp4" controls preload="metadata"></video>
+<h2>↓ This chapter's files</h2><div class="note" style="margin:-4px 0 8px">▶ Overview explains a file at a high level. Each name opens the file on GitHub.</div><table><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/langgraph_langchain.py" target="_blank">langgraph_langchain.py ↗</a></td><td><button class="ovb" data-v="overviews/langgraph_langchain.py.mp4" data-t="langgraph_langchain.py">▶ Overview</button></td><td>The bootcamp notebook as a script: the same cells in the same order</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/langgraph_langchain.ipynb" target="_blank">langgraph_langchain.ipynb ↗</a></td><td><button class="ovb" data-v="overviews/langgraph_langchain.ipynb.mp4" data-t="langgraph_langchain.ipynb">▶ Overview</button></td><td>The bootcamp's notebook (Week 3, <code>05-LangGraph-LangChain</code>). Open it with <code>uv run jupyter lab</code> to see the graph pictures</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/utils/utils.py" target="_blank">utils/utils.py ↗</a></td><td></td><td>The bootcamp's helpers: <code>get_tool_descriptions</code> (a function's docstring → a tool description) and <code>format_ai_message</code></td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/catch_up.py" target="_blank">catch_up.py ↗</a></td><td><button class="ovb" data-v="overviews/catch_up.py.mp4" data-t="catch_up.py">▶ Overview</button></td><td>Builds chapter 12's hybrid collection from ready-made embeddings</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/hybrid_search.py" target="_blank">hybrid_search.py ↗</a></td><td></td><td>Chapter 12's code, used by the catch-up</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/pyproject.toml" target="_blank">pyproject.toml ↗</a></td><td></td><td>This chapter's Python packages (<code>instructor</code> pinned to the bootcamp's 1.14.5)</td></tr><tr><td><a href="https://github.com/ama66/agentic-handson-Bootcamp/blob/main/20-use-the-models-own-tool-calling/uv.lock" target="_blank">uv.lock ↗</a></td><td></td><td>The exact package versions</td></tr></table>
+<a class="big" href="https://github.com/ama66/agentic-handson-Bootcamp/tree/main/20-use-the-models-own-tool-calling" target="_blank">Open the whole chapter folder on GitHub ↗</a>
+</div>
+<div id="ovm" class="ovm"><div class="ovbox"><div class="ovh"><b id="ovt"></b><button id="ovx" title="Close (Esc)">✕</button></div><video id="ovv" controls></video></div></div>
+<script>
+document.querySelectorAll('.ovb').forEach(b=>b.onclick=()=>{const v=document.getElementById('ovv');v.src=b.dataset.v;document.getElementById('ovt').textContent=b.dataset.t+' · overview';document.getElementById('ovm').classList.add('on');v.play().catch(()=>{})});
+const closeOv=()=>{const v=document.getElementById('ovv');v.pause();v.removeAttribute('src');v.load();document.getElementById('ovm').classList.remove('on')};
+document.getElementById('ovx').onclick=closeOv; document.getElementById('ovm').onclick=e=>{if(e.target.id==='ovm')closeOv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+</script></body></html>

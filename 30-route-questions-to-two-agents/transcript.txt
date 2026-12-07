@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 30
+Send each question to the right agent: product questions or the shopping cart
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty. Goal: two worker agents, one for product questions and one for the shopping cart, with a router that sends each question to the right one.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, the memory tables, and your OpenAI key. Each has a catch up script if you skipped its chapter.
+
+[Slide 3: Outputs]
+The first question is answered by the product agent. The follow-up, add the best reviewed earphones to my cart, goes to the cart agent.
+
+[Slide 4: How the code works]
+Here is how it works. The router reads the question and picks an agent: product questions or the cart. Each agent has its own tools and its own tool node, and loops until it has an answer. Postgres memory lets the second question refer to the first.
+
+[Slide 5: How to run it]
+Run uv sync, the catch ups you need, then shopping cart agent dot py.
+
+[Slide 6: Proof it worked]
+You're done when the first question is answered with products and reviews, and the second changes the cart. Read it carefully: in our run the cart agent picked a laptop stand, a real agent mistake.
+
+[Slide 7: Next]
+Notice the router can only pick one agent per question. The next chapter fixes that. That's chapter thirty.

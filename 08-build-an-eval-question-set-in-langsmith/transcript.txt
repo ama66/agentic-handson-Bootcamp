@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 08
+Turn the products into a set of test questions, and save it in LangSmith
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eight. Goal: have a model write test questions about our fifty products, each with the products that answer it, and save them in LangSmith as a dataset. Chapter nine scores the RAG pipeline against it.
+
+[Slide 2: Inputs]
+You need Qdrant with the fifty products, and your OpenAI and LangSmith keys. Without OpenAI, the ready option uploads questions made earlier.
+
+[Slide 3: Outputs]
+You get a file of about thirty questions, each with the product I Ds that answer it. Some need one product, some several, and about five can't be answered at all. The same questions go into LangSmith as a dataset.
+
+[Slide 4: How the code works]
+Here is how it works. The script reads every product from Qdrant. It sends them all to g p t five point four mini, asking for shopper questions and the product I Ds that answer each one. It checks the I Ds really exist, saves the questions to a file, and uploads them to LangSmith.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if you need to, then make eval set dot py. Then open LangSmith and look at the dataset.
+
+[Slide 6: Proof it worked]
+You're done when the questions are saved and LangSmith shows the dataset. Notice the check line: the model made up a product I D. That's why the script checks.
+
+[Slide 7: Next]
+Open a few examples in LangSmith and ask yourself: do the reference products really answer the question? These are your answer key. That's chapter eight.

@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 15
+Show the products the answer used, with pictures and prices, next to the chat
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter fifteen. Goal: put week two into the app. The chat page now shows the products the answer used, with pictures and prices, in a sidebar.
+
+[Slide 2: Inputs]
+You need Docker, chapter zero's databases, chapter twelve's hybrid collection, and your keys.
+
+[Slide 3: Outputs]
+The rag endpoint now returns the answer and the products it used, with their pictures and prices. The chat page shows them in a sidebar.
+
+[Slide 4: How the code works]
+Here is how it works. The A P I retrieves with hybrid search, builds the prompt from the YAML file, and gets a structured answer with references. Then, for each referenced product, it looks up the picture and price in Qdrant. The chat page shows those in the sidebar.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, and start the services. Ask the A P I directly, then use the chat page and watch the sidebar.
+
+[Slide 6: Proof it worked]
+You're done when the answer comes with its products, and the sidebar shows their pictures and prices.
+
+[Slide 7: Next]
+Notice that some products have no price in the data, so the sidebar shows none. That's chapter fifteen, and the end of week two.

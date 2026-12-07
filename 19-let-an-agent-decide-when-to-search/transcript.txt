@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 19
+Let an agent decide when to search the products, then answer with the products it used
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter nineteen. Goal: instead of always searching once, let an agent decide what to search for, look at the results, and decide when it has enough to answer.
+
+[Slide 2: Inputs]
+You need chapter twelve's hybrid collection and your OpenAI key.
+
+[Slide 3: Outputs]
+For a four product question you see the agent's searches, the results, and the final answer with its references. The weather question is turned away.
+
+[Slide 4: How the code works]
+Here is how it works. After the router, the agent node gets the question and the search tool's description. It answers with tool calls, which the tool node runs. The results go back to the agent, which can search again or give the final answer. It stops at the final answer, or after three rounds.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then agent single turn dot py.
+
+[Slide 6: Proof it worked]
+You're done when the agent makes its own searches and then answers from what it found.
+
+[Slide 7: Next]
+Read the messages in order: the agent asks, the tools answer, the agent answers. That's the loop, and that's chapter nineteen.

@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 14
+Move the RAG prompt out of the code, into a file and into LangSmith
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter fourteen. Goal: take the RAG prompt out of the Python code. First into a template, then into a YAML file, then into LangSmith, where every edit becomes a new version.
+
+[Slide 2: Inputs]
+Steps one to three need nothing. Step four needs your LangSmith key.
+
+[Slide 3: Outputs]
+You get the same prompt built four ways, ending with a prompt called retrieval generation in LangSmith's prompt registry.
+
+[Slide 4: How the code works]
+Here is how it works. The prompt starts as an f-string in the code. Then it becomes a Jinja template with blanks. Then the template moves into a YAML file with a name and a version. Finally it's pushed to LangSmith, and the code pulls the latest version and fills the blanks.
+
+[Slide 5: How to run it]
+Run uv sync, then prompt versions dot py. Then open the prompt in LangSmith.
+
+[Slide 6: Proof it worked]
+You're done when all four steps print the filled prompt, and LangSmith shows retrieval generation under Prompts.
+
+[Slide 7: Next]
+Edit the prompt in LangSmith and run the script again. The code picks up your edit without any code change. That's chapter fourteen.

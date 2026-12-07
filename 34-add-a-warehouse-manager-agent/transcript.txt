@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 34
+Add a warehouse manager agent that the coordinator plans with
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty four. Goal: add a third worker, a warehouse manager agent, so the coordinator can also check and reserve stock.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, the memory tables, and your OpenAI key. Each has a catch up script if you skipped its chapter.
+
+[Slide 3: Outputs]
+One request needs all three agents. The answer says what was added to the cart, and where the stock was reserved.
+
+[Slide 4: How the code works]
+Here is how it works. It's chapter thirty one's coordinator with a third worker. The warehouse manager has the check and reserve tools from chapter thirty three, and the coordinator now plans across all three.
+
+[Slide 5: How to run it]
+Run uv sync, the catch ups you need, then warehouse manager agent dot py.
+
+[Slide 6: Proof it worked]
+You're done when the items are in the cart and reserved in a warehouse.
+
+[Slide 7: Next]
+That's chapter thirty four: three agents, one plan.

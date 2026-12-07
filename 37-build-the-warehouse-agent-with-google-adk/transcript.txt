@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 37
+Rebuild the warehouse agent with Google's Agent Development Kit (ADK)
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty seven. Goal: rebuild the warehouse agent with Google's Agent Development Kit, and keep the conversation in a session.
+
+[Slide 2: Inputs]
+You need chapter zero's Postgres with the stock table, and your OpenAI key.
+
+[Slide 3: Outputs]
+You ask for a product's availability, then a follow-up in the same session. Optionally, chat with the agent in ADK's dev web page.
+
+[Slide 4: How the code works]
+Here is how it works. In ADK you describe an agent: its name, instructions, model and tools. A runner runs it, and a session service keeps the conversation, so a follow-up knows what you were talking about.
+
+[Slide 5: How to run it]
+Run uv sync, then warehouse agent A D K dot py. Optionally start ADK's dev UI.
+
+[Slide 6: Proof it worked]
+You're done when the follow-up knows which product you meant. The session remembered.
+
+[Slide 7: Next]
+That's chapter thirty seven.

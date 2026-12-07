@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 23
+Keep each conversation in Postgres, so the agent remembers earlier turns
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty three. Goal: make the agent remember the conversation. Each step of the graph is saved in Postgres under a thread I D, so a follow-up question continues where the last one ended.
+
+[Slide 2: Inputs]
+You need chapter zero's Postgres and Qdrant, chapter twelve's hybrid collection, and your OpenAI key.
+
+[Slide 3: Outputs]
+The first question gets answered. Then a follow-up on the same thread asks about the second watch, and the agent knows which one that is.
+
+[Slide 4: How the code works]
+Here is how it works. The graph is compiled with a checkpointer. After every step it saves the state in Postgres under the thread I D you pass. When the next question comes with the same thread I D, the earlier messages are loaded first, so the agent sees the whole conversation.
+
+[Slide 5: How to run it]
+Run uv sync, catch up if needed, then multi turn agent dot py.
+
+[Slide 6: Proof it worked]
+You're done when the second answer is about the right watch. The agent remembered its own first answer.
+
+[Slide 7: Next]
+Change the thread I D for the second turn, and the agent has no idea which list you mean. That's chapter twenty three.

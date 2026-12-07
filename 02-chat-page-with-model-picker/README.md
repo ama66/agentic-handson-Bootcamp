@@ -40,3 +40,4 @@ Without Docker: `uv sync`, then `uv run streamlit run src/app.py`.
 - `src/core/config.py` also reads `../.env`, so the page runs with `uv run` too, and ignores the other keys in `.env`.
 - The project is renamed for this chapter, so `uv.lock` was rebuilt to match.
 - Google model: `gemini-2.5-flash` is no longer available to new Google accounts (Google returns 404), so the code uses `gemini-3.5-flash-lite`, the model Google recommends instead.
+- Groq model: Groq shut down `llama-3.3-70b-versatile` on August 16, 2026, so the code uses `openai/gpt-oss-120b`, the replacement Groq recommends. It is a reasoning model, so the Groq call sets `reasoning_effort="low"` where an answer-length limit is used.

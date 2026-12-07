@@ -1,0 +1,25 @@
+Agentic Bootcamp Coding Gym - Chapter 39
+Call the warehouse agent over A2A from the multi-agent LangGraph app
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirty nine. Goal: in the multi agent graph, replace the local warehouse agent with the remote one from chapter thirty eight, called over A2A.
+
+[Slide 2: Inputs]
+You need chapter zero's databases, the hybrid and reviews collections, the memory tables, and your OpenAI key. Each has a catch up script if you skipped its chapter. And the A2A server running.
+
+[Slide 3: Outputs]
+The weather question is turned away. Availability and a reservation are handled by the remote agent.
+
+[Slide 4: How the code works]
+Here is how it works. The graph is chapter thirty four's, but the warehouse manager node no longer has its own model or tools. It forwards the coordinator's task to the remote agent over A2A, and returns the reply.
+
+[Slide 5: How to run it]
+Run uv sync and any catch ups, start the A2A server, then a2a langgraph dot py.
+
+[Slide 6: Proof it worked]
+You're done when the reservation goes through the remote agent.
+
+[Slide 7: Next]
+That's chapter thirty nine.
